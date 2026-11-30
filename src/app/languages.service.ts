@@ -6,7 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
   providedIn: 'root'
 })
 export class LanguagesService {
-  currentLanguage: 'en' | 'de' = 'en';
+  currentLanguage: 'en' | 'de' = 'de';
 
   constructor(private translate: TranslateService, @Inject(DOCUMENT) private document: Document) {
     this.setLanguage(this.currentLanguage);

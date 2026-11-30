@@ -9,7 +9,8 @@ h1 {
   font-size: clamp(40px, 7.2vw, 104px);
   text-wrap: balance;
 }
-.act { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; margin-top: 36px; font-size: 17px; }
+.avail { margin-top: 24px; font-size: 19px; color: var(--muted); }
+.act { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; margin-top: 24px; font-size: 17px; }
 .q { color: var(--ink); text-underline-offset: 4px; padding-block: 10px; }
 
 .bundle { position: absolute; right: -5vw; top: -8vh; width: 44vw; height: 112vh; }

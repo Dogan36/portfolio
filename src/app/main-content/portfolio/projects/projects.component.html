@@ -8,7 +8,7 @@
   >
     <div class="projectLeft">
       <a href="{{ project.link }}" target="_blank" class="projectImg">
-        <img src="assets/img/portfolio/{{ project.imgname }}.webp" />
+        <img src="assets/img/portfolio/{{ project.imgname }}.webp" alt="{{project.alt}}" />
       </a>
     </div>
     <div class="projectRight">
@@ -19,6 +19,9 @@
             {{ skill }}
             <span *ngIf="!last">&nbsp;|&nbsp;</span>
           </span>
+        </div>
+        <div class="projectRole" *ngIf="project.role">
+          <span class="role-badge">Role: {{ project.role }}</span>
         </div>
         <span class="projectDecription" translate>{{
           project.description

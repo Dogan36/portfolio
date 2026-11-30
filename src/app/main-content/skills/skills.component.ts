@@ -74,7 +74,11 @@ export class SkillsComponent {
       img: "assets/img/skills/api.png",
     },
     {
-      skill: "Scrum",
+      skill: "Agile & Scrum",
+      img: "assets/img/skills/scrum.png",
+    },
+    {
+      skill: "Project Management",
       img: "assets/img/skills/scrum.png",
     },
     {

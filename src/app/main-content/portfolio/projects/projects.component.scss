@@ -78,18 +78,16 @@
         text-align: center;
     }
 
-    span {
-        &:first-child {
-            font-size: 32px;
-            color: $blue;
-        }
+    span.projectName {
+        font-size: 32px;
+        color: $blue;
+    }
 
-        &:last-child {
-            font-size: 16px;
-            color: white;
-            width: 500px;
-            max-width: 80vw;
-        }
+    span.projectDecription {
+        font-size: 16px;
+        color: white;
+        width: 500px;
+        max-width: 80vw;
     }
 }
 
@@ -98,6 +96,19 @@
         font-size: 23px !important;
         color: $lightblue !important
     }
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid #00ff00;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 12px;
+  margin-bottom: 8px;
+  background-color: rgba(0, 255, 0, 0.1);
+  color: #ffffff;
 }
 
 .projectButtons {

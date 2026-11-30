@@ -3,7 +3,7 @@
     <div class="mainContent">
       <div class="picture">
         <img src="assets/img/startingPage/picture.png" alt="Dogan Celik" />
-        <img src="assets/img/shadows/shadow1.png" />
+        <img src="assets/img/shadows/shadow1.png" alt="Shadow" />
       </div>
       <div class="introduction">
         <div class="iAm">
@@ -24,18 +24,14 @@
             </h1>
             <div data-aos="fade-up" data-aos-delay="800">
               <span class="morphing-text">{{ currentJobTitle }}</span>
-              <span translate>DEVELOPER</span>
             </div>
           </div>
         </div>
-        <button
-          data-aos="flip-down"
-          data-aos-delay="1600"
-          (click)="scrollTo('contact')"
-          class="letsTalk"
-        >
-          Let's talk!
-        </button>
+        <div data-aos="flip-down" data-aos-delay="1600">
+          <button (click)="scrollTo('contact')" class="letsTalk">
+            Let's talk!
+          </button>
+        </div>
       </div>
     </div>
     <div class="sectionBottom">
@@ -53,7 +49,9 @@
           <a
             href="https://www.linkedin.com/in/do%C4%9Fan-%C3%A7elik-29a412235/"
             target="_blank"
-            ><img src="assets/img/startingPage/linkedInButton.png" alt="LinkedIn"
+            ><img
+              src="assets/img/startingPage/linkedInButton.png"
+              alt="LinkedIn"
           /></a>
           <a href="mailto:mail@dogan-celik.com"
             ><img src="assets/img/startingPage/emailButton.png" alt="Mail"
@@ -68,6 +66,10 @@
         <span translate>Scroll down</span>
       </div>
     </div>
-    <img class="curtain2" src="assets/img/startingPage/curtain2.png" alt="Curtain" />
+    <img
+      class="curtain2"
+      src="assets/img/startingPage/curtain2.png"
+      alt="Curtain"
+    />
   </div>
 </section>

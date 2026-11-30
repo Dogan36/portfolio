@@ -38,7 +38,8 @@
     display: flex;
     align-items: start;
     justify-content: space-between;
-    gap: 35px;
+    gap: 24px;
+    margin-bottom: 24px;
 
     .imgWrapper {
         min-height: 60px;
@@ -57,6 +58,20 @@
             height: 60px;
         }
     }
+}
+
+.experience-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 4px solid #00ff00;
+  border-radius: 0 8px 8px 0;
+  margin: 20px 0;
+
+  h4 { margin: 0 0 4px 0; font-size: 1.1rem; color: #00ff00; }
+  span { font-size: 0.9rem; color: #ccc; }
 }
 
 .contentRight {

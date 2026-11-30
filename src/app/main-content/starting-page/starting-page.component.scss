@@ -9,7 +9,7 @@
     overflow: hidden;
     position: relative;
     padding: 100px 5vw 20px;
-    
+
 }
 
 .sectionContent {
@@ -119,6 +119,7 @@
         font-size: clamp(18px, 3.625vw, 58px);
         color: $purple;
     }
+
     span:nth-child(1) {
         font-size: clamp(18px, 3.625vw, 58px);
         color: $blue;
@@ -126,33 +127,37 @@
 }
 
 .morphing-text {
-  display: inline-block;
-  font-size: 2rem;
-  font-weight: bold;
-  animation: morph 3s infinite;
+    display: inline-block;
+    font-size: 2rem;
+    font-weight: bold;
+    animation: morph 3s infinite;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6) !important
 }
 
 @keyframes morph {
-  0% {
-    opacity: 0;
-    filter: blur(20px);
-    transform: scale(1);
-  }
-  20% {
-    opacity: 1;
-    filter: blur(0px);
-    transform: scale(1);
-  }
-  
-  80% {
-     opacity: 1;
-    filter: blur(0px);
-    transform: scale(1)}
-  100% {
-    opacity: 0;
-    filter: blur(20px);
-    transform: scale(1);
-  }
+    0% {
+        opacity: 0;
+        filter: blur(20px);
+        transform: scale(1);
+    }
+
+    20% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1);
+    }
+
+    80% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1)
+    }
+
+    100% {
+        opacity: 0;
+        filter: blur(20px);
+        transform: scale(1);
+    }
 }
 
 
@@ -164,13 +169,14 @@
     border-radius: 10px;
     background-color: $lightblue;
     font-size: clamp(16px, 1.4375vw, 23px);
-    color: white;
+    color: black;
     white-space: nowrap;
     display: flex;
     justify-content: center;
     align-items: center;
     cursor: pointer;
     box-shadow: 4px 4px 4px 0px #00000040;
+    transition: all 0.2s ease;
 
     @media (max-width:1200px) {
         margin: 0
@@ -178,7 +184,7 @@
 
     &:hover {
         background-color: $blue;
-        transform: scale(1.1);
+        color: white;
     }
 
     &:active {
@@ -226,7 +232,7 @@
 .icons {
     display: flex;
     gap: 25px;
-    
+
 
     a {
         height: 40px;
@@ -255,10 +261,13 @@
     align-items: center;
     gap: 3px;
     cursor: pointer;
-    animation: pointdown 1s         infinite;
+    animation: pointdown 1s infinite;
+
     @media (max-width:1000px) {
-        span{display: none;}
-        
+        span {
+            display: none;
+        }
+
     }
 
     &:hover {
@@ -283,9 +292,11 @@
     0% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(10px);
     }
+
     100% {
         transform: translateY(0);
     }

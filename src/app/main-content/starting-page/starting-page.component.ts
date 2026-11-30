@@ -14,7 +14,7 @@ import { LanguagesService } from '../../languages.service';
 export class StartingPageComponent {
 
   constructor() {}
-  jobTitles = ['FRONTEND\u00A0', '\u00A0BACKEND\u00A0\u00A0', 'FULLSTACK'];
+  jobTitles = ['FRONTEND DEVELOPER', 'BACKEND DEVELOPER', 'FULLSTACK DEVELOPER', 'PROJECT MANAGER'];
 currentJobTitle = this.jobTitles[0];
 currentIndex = 0;
 

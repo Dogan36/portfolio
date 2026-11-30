@@ -21,6 +21,7 @@ export class ProjectsComponent {
       stack: ["React", "Python", "Django Rest Framework", "PostgreSQL", "Docker", "Ubuntu"],
       description: "A Netflix-inspired streaming platform with user authentication, a custom video player, dynamic movie categories, and seamless API integration between Django and React, deployed using Docker on an Ubuntu server.",
       imgname: "videoflix",
+      alt: "Videoflix project screenshot"
     },
     {
       name: "Coderr",
@@ -29,6 +30,7 @@ export class ProjectsComponent {
       stack: ["Python", "Django Rest Framework", "Google Cloud", "Ubuntu"],
       description: "A backend API built with Django Rest Framework, providing secure token-based authentication, a scalable structure for frontend integration, and deployed on an Ubuntu environment.",
       imgname: "coderr",
+      alt: "Coderr project screenshot"
     },
     {
       name: "Join",
@@ -38,8 +40,10 @@ export class ProjectsComponent {
         backend: "https://github.com/Dogan36/join_backend_v2",
       },
       stack: ["Vue", "CSS", "Django Rest Framework", "PostgreSQL", "Google Cloud", "Ubuntu"],
+      role: "Project Manager & Lead Developer",
       description: "Task manager inspired by the Kanban System. Create and organize tasks using drag and drop functions, assign users and categories.",
       imgname: "join",
+      alt: "Join project screenshot"
     },
     {
       name: "DABubble",
@@ -48,6 +52,7 @@ export class ProjectsComponent {
       stack: ["Angular", "TypeScript", "Material Design", "Firebase"],
       description: "A dynamic Q&A platform for community discussions and knowledge sharing, with account creation, built with Angular and Firebase.",
       imgname: "dabubble",
+      alt: "DABubble project screenshot"
     },
     {
       name: "El Pollo Loco",
@@ -55,7 +60,8 @@ export class ProjectsComponent {
       githublink: "https://github.com/Dogan36/el-pollo-loco",
       stack: ["HTML", "CSS", "JavaScript"],
       description: "Jump, run and throw game based on object-oriented approach. Help Pepe to find coins and tabasco salsa to fight against the crazy hen.",
-      imgname: "elpolloloco"
+      imgname: "elpolloloco",
+      alt: "El Pollo Loco project screenshot"
     },
 
   ]

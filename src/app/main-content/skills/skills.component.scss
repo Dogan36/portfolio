@@ -112,8 +112,8 @@
     height: 58px;
     border-radius: 10px;
     background-color: $lightblue;
-    font-size: clamp(16px, 1.4375vw, 23px);
-    color: white;
+    font-size: 22px;
+    color: black;
     white-space: nowrap;
     display: flex;
     justify-content: center;
@@ -127,7 +127,7 @@
 
     &:hover {
         background-color: $blue;
-        transform: scale(1.1);
+        color:white
 
     }
 
@@ -143,8 +143,8 @@
     height: 58px;
     border-radius: 10px;
     background-color: $lightblue;
-    font-size: clamp(16px, 1.4375vw, 23px);
-    color: white;
+    font-size: 22px;
+    color: black;
     white-space: nowrap;
     display: none;
     justify-content: center;
@@ -160,7 +160,7 @@
 
     &:hover {
         background-color: $blue;
-        transform: scale(1.1);
+        color: white;
 
     }
 

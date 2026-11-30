@@ -1,12 +1,16 @@
-@import './../../styles.scss';
-.datacontent{
-    display: flex;
-    flex-direction: column;
-    gap:20px;
-    padding: 100px 5vw 20px;
-  
+.datacontent {
+  max-width: 75ch;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 120px var(--gutter, clamp(20px, 4vw, 56px)) clamp(4rem, 8vw, 7rem);
+  overflow-wrap: anywhere;
 }
 
-h2, ul, h4{
-    color: white;
+:host ::ng-deep .datacontent {
+  h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; margin-top: 16px; }
+  h1 { font-size: var(--step-3); }
+  h2 { font-size: var(--step-2); }
+  ul { padding-left: 1.25em; }
+  a { color: var(--ink); text-underline-offset: 3px; }
 }

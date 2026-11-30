@@ -1,58 +1,46 @@
-@import './../../styles.scss';
-
 .impressum {
-    min-height: calc(100vh - 290px);
-    display: flex;
-    align-items: center;
-    padding: 100px 5vw 20px;
-
-    @media (max-width: 800px) {
-        padding: 100px 5vw 40px;
-    }
+  padding: 120px var(--gutter, clamp(20px, 4vw, 56px)) clamp(4rem, 8vw, 7rem);
 }
 
 .impressumContent {
-    overflow: hidden;
-    width: clamp(200px, 100vw, 1600px);
-    padding: 100px 0;
-    background-color: $backgroundcolor;
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    justify-content: space-around;
-    transition: all 125ms;
+  position: relative;
+  max-width: 65ch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 
-    @media (max-width:650px) {
-        padding: 40px 0;
+  .pageTitle {
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-size: var(--step-0);
+    font-weight: 600;
+    margin-top: 24px;
+  }
+
+  a {
+    color: var(--ink);
+    text-underline-offset: 3px;
+  }
+
+  .close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-s, 6px);
+
+    img {
+      width: 20px;
+      height: 20px;
+      filter: invert(1);
     }
-
-    .pageTitle {
-        font-size: 1.5em;
-        margin: 0.83em 0;
-    }
-
-    span,
-    h2,
-    a {
-        color: white;
-        text-decoration: none;
-    }
-
-    span a {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-    }
-
-    .close {
-        cursor: pointer;
-        position: absolute;
-        line-height: 0;
-        top: 44px;
-        right: 44px;
-
-        @media (max-width:700px) {
-            top: 25px;
-            right: 25px;
-        }
-    }
+  }
 }

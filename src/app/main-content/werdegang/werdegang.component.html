@@ -1,0 +1,33 @@
+<section id="werdegang" class="werdegang wrap" aria-labelledby="werdegang-titel">
+  <div class="intro">
+    <img src="assets/img/aboutMe/foto.png" width="422" height="591" loading="lazy" decoding="async" [alt]="'Career.PortraitAlt' | translate">
+    <div>
+      <h2 id="werdegang-titel">{{ 'Career.Title' | translate }}</h2>
+      <p>{{ 'Career.Text' | translate }}</p>
+      <a class="cv" href="assets/cv/Dogan_Celik_Lebenslauf.pdf" download>{{ 'Hero.Cv' | translate }}</a>
+    </div>
+  </div>
+  <ol class="rows">
+    <li class="row">
+      <div>
+        <h3>{{ 'Career.Minnt.Title' | translate }}</h3>
+        <ul class="tasks">
+          @for (i of minntItems; track i) { <li>{{ 'About.Job.Item' + i | translate }}</li> }
+        </ul>
+      </div>
+      <span class="mono when">{{ 'Career.Minnt.When' | translate }}</span>
+    </li>
+    <li class="row">
+      <div>
+        <h3>{{ 'Career.Academy.Title' | translate }}</h3>
+        <p>{{ 'Career.Academy.Text' | translate }}</p>
+      </div>
+      <span class="mono when">{{ 'Career.Academy.When' | translate }}</span>
+    </li>
+  </ol>
+  <dl class="skills">
+    @for (s of skills; track s) {
+      <div class="row"><dt>{{ 'Career.Skills.' + s + '.Label' | translate }}</dt><dd>{{ 'Career.Skills.' + s + '.Value' | translate }}</dd></div>
+    }
+  </dl>
+</section>

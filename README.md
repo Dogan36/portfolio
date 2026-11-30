@@ -25,3 +25,9 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+## Fonts
+
+Instrument Sans (variable, latin and latin-ext) and Commit Mono (400) are self-hosted as woff2 in `src/assets/fonts/`.
+Both are licensed under the SIL Open Font License 1.1; the license texts are in the same folder
+(`OFL-InstrumentSans.txt`, `OFL-CommitMono.txt`).

@@ -1,0 +1,26 @@
+<section id="projekte" class="projekte wrap" aria-labelledby="projekte-titel">
+  <header class="head">
+    <h2 id="projekte-titel">{{ 'Projects.Title' | translate }}</h2>
+    <p>{{ 'Projects.Sub' | translate }}</p>
+  </header>
+  @for (p of projects; track p.key) {
+    <article class="item item-{{ p.img }}">
+      <span class="giant" aria-hidden="true" [attr.data-name]="p.giant"></span>
+      <img class="shot" [src]="'assets/img/projects/' + p.img + '-1600.webp'"
+           [attr.srcset]="'assets/img/projects/' + p.img + '-800.webp 800w, assets/img/projects/' + p.img + '-1600.webp 1600w'"
+           [attr.sizes]="p.img === 'videoflix' ? '100vw' : '(max-width: 600px) 100vw, 55vw'"
+           width="1600" height="1000" loading="lazy" decoding="async" [alt]="'Projects.' + p.key + '.Alt' | translate">
+      <div class="text">
+        <h3>{{ p.name }}</h3>
+        <p>{{ 'Projects.' + p.key + '.Text' | translate }}</p>
+        <p class="stack mono">{{ p.stack.join(', ') }}</p>
+        <ul class="links">
+          <li><a [href]="p.live" target="_blank" rel="noopener">{{ p.liveLabel | translate }}<span class="visually-hidden"> {{ 'NewTab' | translate }}</span></a></li>
+          @for (c of p.code; track c.url) {
+            <li><a [href]="c.url" target="_blank" rel="noopener">{{ c.label | translate }}<span class="visually-hidden"> {{ 'NewTab' | translate }}</span></a></li>
+          }
+        </ul>
+      </div>
+    </article>
+  }
+</section>

@@ -43,5 +43,6 @@ Thumbs.db
 
 # Local review artefacts
 /_vorschau/
+/_design/
 /.jarvis/
 server.log

@@ -42,26 +42,6 @@ export class ContactComponent {
     },
   };
 
-  ngOnInit() {
-        
-    // Anfrage senden
-    const payload = {
-      subject: 'Portfolio Visit Notification',
-      to: 'mail@dogan-celik.com',
-      message: 'Portfolio wurde besucht',
-    };
-  
-    this.http.post(this.post.endPoint, this.post.body(payload), this.post.options)
-      .subscribe({
-        next: (response) => {
-        },
-        error: (error) => {
-        }
-      });
-  }
-
-  
-
   onSubmit() {
     if (this.myForm.valid) {
       this.sendFailed = false;

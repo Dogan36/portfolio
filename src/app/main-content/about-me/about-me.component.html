@@ -1,36 +1,48 @@
 <section id="aboutMe" class="aboutMe content">
   <div class="aboutMeContent">
     <div data-aos="fade-right" class="contentLeft">
-      <h1 translate>About me</h1>
-      <p [innerHTML]="'AboutMe.Intro' | translate"></p>
+      <h1>{{ 'About me' | translate }}</h1>
+      <p>{{ 'About.Intro' | translate }}</p>
       <div class="personal">
         <div class="imgWrapper">
-          <img src="assets/img/aboutMe/bulb.png" alt="Bulb" />
+          <img src="assets/img/aboutMe/bulb.png" alt="" />
         </div>
         <div>
-          <p [innerHTML]="'AboutMe.Tech' | translate"></p>
+          <p>{{ 'About.Path' | translate }}</p>
           <div class="experience-card">
-            <img src="assets/img/skills/scrum.png" alt="PM" style="width: 40px; height: 40px;">
+            <img src="assets/img/skills/scrum.png" alt="" />
             <div>
-              <h4 translate>AboutMe.PM_Title</h4>
-              <span [innerHTML]="'AboutMe.PM_Desc' | translate"></span>
+              <h2>{{ 'About.Job.Title' | translate }}</h2>
+              <p class="meta">{{ 'About.Job.Meta' | translate }}</p>
+              <ul>
+                <li>{{ 'About.Job.Item1' | translate }}</li>
+                <li>{{ 'About.Job.Item2' | translate }}</li>
+                <li>{{ 'About.Job.Item3' | translate }}</li>
+                <li>{{ 'About.Job.Item4' | translate }}</li>
+                <li>{{ 'About.Job.Item5' | translate }}</li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
       <div class="personal">
         <div class="imgWrapper">
-          <img src="assets/img/aboutMe/puzzle.png" alt="Puzzle" />
+          <img src="assets/img/aboutMe/puzzle.png" alt="" />
         </div>
-        <p [innerHTML]="'AboutMe.Collab' | translate"></p>
+        <p>{{ 'About.Bridge' | translate }}</p>
       </div>
     </div>
     <div data-aos="fade-left" class="contentRight">
-      <div class="img"><img src="assets/img/aboutMe/foto.png" alt="Dogan Celik" /></div>
+      <div class="img">
+        <img
+          src="assets/img/aboutMe/foto.png"
+          [alt]="'Hero.PhotoAlt' | translate"
+        />
+      </div>
       <div class="line"></div>
     </div>
   </div>
   <div class="shadowContainer">
-    <img src="assets/img/shadows/shadow7.png" alt="Shadow" />
+    <img src="assets/img/shadows/shadow7.png" alt="" />
   </div>
 </section>

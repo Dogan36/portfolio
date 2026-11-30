@@ -18,19 +18,17 @@ export class ProjectsComponent {
         frontend: "https://github.com/Dogan36/videoflix_frontend",
         backend: "https://github.com/Dogan36/videoflix_backend",
       },
-      stack: ["React", "Python", "Django Rest Framework", "PostgreSQL", "Docker", "Ubuntu"],
-      description: "A Netflix-inspired streaming platform with user authentication, a custom video player, dynamic movie categories, and seamless API integration between Django and React, deployed using Docker on an Ubuntu server.",
-      imgname: "videoflix",
-      alt: "Videoflix project screenshot"
+      stack: ["React", "Python", "Django REST Framework", "PostgreSQL", "Docker", "Ubuntu"],
+      description: "Projects.Desc.Videoflix",
+      imgname: "videoflix"
     },
     {
       name: "Coderr",
       link: "https://coderr.dogan-celik.com",
       githublink: "https://github.com/Dogan36/coderr_backend",
-      stack: ["Python", "Django Rest Framework", "Google Cloud", "Ubuntu"],
-      description: "A backend API built with Django Rest Framework, providing secure token-based authentication, a scalable structure for frontend integration, and deployed on an Ubuntu environment.",
-      imgname: "coderr",
-      alt: "Coderr project screenshot"
+      stack: ["Python", "Django REST Framework", "Google Cloud", "Ubuntu"],
+      description: "Projects.Desc.Coderr",
+      imgname: "coderr"
     },
     {
       name: "Join",
@@ -39,30 +37,38 @@ export class ProjectsComponent {
         frontend: "https://github.com/Dogan36/join_v2_frontend",
         backend: "https://github.com/Dogan36/join_backend_v2",
       },
-      stack: ["Vue", "CSS", "Django Rest Framework", "PostgreSQL", "Google Cloud", "Ubuntu"],
-      role: "Project Manager & Lead Developer",
-      description: "Task manager inspired by the Kanban System. Create and organize tasks using drag and drop functions, assign users and categories.",
-      imgname: "join",
-      alt: "Join project screenshot"
+      stack: ["Vue", "CSS", "Django REST Framework", "PostgreSQL", "Google Cloud", "Ubuntu"],
+      description: "Projects.Desc.Join",
+      imgname: "join"
     },
     {
       name: "DABubble",
       link: "https://dabubble.dogan-celik.com",
       githublink: "https://github.com/Dogan36/dabubble",
       stack: ["Angular", "TypeScript", "Material Design", "Firebase"],
-      description: "A dynamic Q&A platform for community discussions and knowledge sharing, with account creation, built with Angular and Firebase.",
-      imgname: "dabubble",
-      alt: "DABubble project screenshot"
+      description: "Projects.Desc.DABubble",
+      imgname: "dabubble"
     },
     {
       name: "El Pollo Loco",
       link: "https://dogan-celik.developerakademie.net/el-pollo-loco/index.html",
       githublink: "https://github.com/Dogan36/el-pollo-loco",
       stack: ["HTML", "CSS", "JavaScript"],
-      description: "Jump, run and throw game based on object-oriented approach. Help Pepe to find coins and tabasco salsa to fight against the crazy hen.",
-      imgname: "elpolloloco",
-      alt: "El Pollo Loco project screenshot"
+      description: "Projects.Desc.ElPolloLoco",
+      imgname: "elpolloloco"
     },
+  ];
 
-  ]
+  openGithub: string | null = null;
+
+  toggleGithub(name: string): void {
+    this.openGithub = this.openGithub === name ? null : name;
+  }
+
+  onDropdownFocusOut(event: FocusEvent, name: string): void {
+    const container = event.currentTarget as HTMLElement;
+    if (!container.contains(event.relatedTarget as Node | null) && this.openGithub === name) {
+      this.openGithub = null;
+    }
+  }
 }

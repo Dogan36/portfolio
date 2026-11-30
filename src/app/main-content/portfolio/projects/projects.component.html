@@ -7,45 +7,57 @@
     [ngClass]="{ reverse: i % 2 === 1 }"
   >
     <div class="projectLeft">
-      <a href="{{ project.link }}" target="_blank" class="projectImg">
-        <img src="assets/img/portfolio/{{ project.imgname }}.webp" alt="{{project.alt}}" />
+      <a
+        [href]="project.link"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="projectImg"
+        [attr.aria-label]="('Projects.OpenLive' | translate) + ' ' + project.name"
+      >
+        <img src="assets/img/portfolio/{{ project.imgname }}.webp" alt="" />
       </a>
     </div>
     <div class="projectRight">
       <div class="projectInfo">
-        <span class="projectName">{{ project.name }}</span>
+        <h2 class="projectName">{{ project.name }}</h2>
         <div class="projectStack">
           <span *ngFor="let skill of project.stack; let last = last">
             {{ skill }}
-            <span *ngIf="!last">&nbsp;|&nbsp;</span>
+            <span *ngIf="!last" aria-hidden="true">&nbsp;|&nbsp;</span>
           </span>
         </div>
-        <div class="projectRole" *ngIf="project.role">
-          <span class="role-badge">Role: {{ project.role }}</span>
-        </div>
-        <span class="projectDecription" translate>{{
-          project.description
-        }}</span>
+        <p class="projectDecription">{{ project.description | translate }}</p>
       </div>
       <div class="projectButtons">
-        <a class="btn-live" href="{{ project.link }}" target="_blank"
-          >Live Test</a
-        >
+        <a class="btn-live" [href]="project.link" target="_blank" rel="noopener noreferrer">
+          {{ 'Projects.Live' | translate }}
+        </a>
 
-        <!-- Dropdown Github -->
-        <div class="github-dropdown" *ngIf="project.github; else singleGithub">
-          <button class="btn-github">Github ▼</button>
+        <div
+          class="github-dropdown"
+          *ngIf="project.github; else singleGithub"
+          [class.open]="openGithub === project.name"
+          (focusout)="onDropdownFocusOut($event, project.name)"
+          (keydown.escape)="openGithub = null"
+        >
+          <button
+            type="button"
+            class="btn-github"
+            [attr.aria-expanded]="openGithub === project.name"
+            (click)="toggleGithub(project.name)"
+          >
+            {{ 'Projects.Github' | translate }} <span aria-hidden="true">▼</span>
+          </button>
           <div class="dropdown-content">
-            <a href="{{ project.github.frontend }}" target="_blank">Frontend</a>
-            <a href="{{ project.github.backend }}" target="_blank">Backend</a>
+            <a [href]="project.github.frontend" target="_blank" rel="noopener noreferrer">{{ 'Projects.Frontend' | translate }}</a>
+            <a [href]="project.github.backend" target="_blank" rel="noopener noreferrer">{{ 'Projects.Backend' | translate }}</a>
           </div>
         </div>
 
-        <!-- Nur ein Github-Link -->
         <ng-template #singleGithub>
-          <a class="btn-github" href="{{ project.githublink }}" target="_blank"
-            >Github</a
-          >
+          <a class="btn-github" [href]="project.githublink" target="_blank" rel="noopener noreferrer">
+            {{ 'Projects.Github' | translate }}
+          </a>
         </ng-template>
       </div>
     </div>

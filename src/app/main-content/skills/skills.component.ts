@@ -1,4 +1,4 @@
-import { Component, ElementRef, Renderer2 } from '@angular/core';
+import { Component } from '@angular/core';
 import { NgxTranslateModule } from '../../translate/translate.module';
 import { NgFor } from '@angular/common';
 
@@ -54,15 +54,15 @@ export class SkillsComponent {
       img: "assets/img/skills/postgresql-logo.png",
     },
     {
-     skill: "Ubuntu",
-     img: "assets/img/skills/ubuntu.png",
-   },
+      skill: "Ubuntu",
+      img: "assets/img/skills/ubuntu.png",
+    },
     {
       skill: "Firebase",
       img: "assets/img/skills/firebase.png",
     },
     {
-      skill: "GIT",
+      skill: "Git",
       img: "assets/img/skills/git.png",
     },
     {
@@ -70,7 +70,7 @@ export class SkillsComponent {
       img: "assets/img/skills/css.png",
     },
     {
-      skill: "Rest Api",
+      skill: "REST API",
       img: "assets/img/skills/api.png",
     },
     {
@@ -87,30 +87,7 @@ export class SkillsComponent {
     },
   ];
 
-  constructor(private el: ElementRef, private renderer: Renderer2) { }
-
-  onMouseOver(event: Event, skill: { skill: any; }): void {
-    const element = (event.currentTarget as HTMLElement);
-    if (element) {
-      element.style.gap = '20px';
-    }
-  }
-
-  onMouseOut(event: Event, skill: { skill: any; }): void {
-    const element = (event.currentTarget as HTMLElement);
-    if (element) {
-      element.style.gap = '10px'
-    }
-  }
-
   scrollTo(section: string): void {
-    const element = document.getElementById(section);
-    if (element) {
-      element.scrollIntoView();
-    }
-  }
-
-  calculateAosOffset(index: number): number {
-    return 30 + (index * 1000);
+    document.getElementById(section)?.scrollIntoView();
   }
 }

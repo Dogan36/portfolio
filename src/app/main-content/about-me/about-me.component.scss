@@ -49,29 +49,37 @@
         justify-content: center;
     }
 
-    img {
+    .imgWrapper img {
         height: 50px;
-        cursor: pointer;
         transition: all 100ms ease-out;
 
-        &:hover {
-            height: 60px;
+        @media (hover: hover) {
+            &:hover {
+                height: 60px;
+            }
         }
     }
 }
 
 .experience-card {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
   padding: 16px;
   background: rgba(255, 255, 255, 0.05);
-  border-left: 4px solid #00ff00;
+  border-left: 4px solid $bluegreen;
   border-radius: 0 8px 8px 0;
   margin: 20px 0;
 
-  h4 { margin: 0 0 4px 0; font-size: 1.1rem; color: #00ff00; }
-  span { font-size: 0.9rem; color: #ccc; }
+  img {
+    width: 40px;
+    height: 40px;
+  }
+
+  h2 { margin: 0 0 4px 0; font-size: 1.1rem; color: $bluegreen; }
+  .meta { margin: 0 0 8px 0; font-size: 0.9rem; color: #ccc; }
+  ul { margin: 0; padding-left: 18px; font-size: 0.95rem; line-height: 1.5; color: white; }
+  li + li { margin-top: 4px; }
 }
 
 .contentRight {

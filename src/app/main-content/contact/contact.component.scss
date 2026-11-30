@@ -58,11 +58,14 @@
         color: white;
     }
 
-    span {
-        color: white;
+    .direct {
+        font-weight: bold;
 
-        &:last-child {
-            font-weight: bold;
+        a {
+            color: $lightblue;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            overflow-wrap: anywhere;
         }
     }
 }
@@ -96,8 +99,10 @@
             color: white;
             font-family: "Poppins", sans-serif;
 
-            &:hover {
-                border-color: $bluegreen;
+            @media (hover: hover) {
+                &:hover {
+                    border-color: $bluegreen;
+                }
             }
         }
 
@@ -121,17 +126,20 @@
         padding: 15px 30px 15px 30px;
         border-radius: 10px;
         background-color: $lightblue;
-        color: white;
+        color: $backgroundcolor;
         cursor: pointer;
         font-size: 23px;
 
-        &:hover {
-            background-color: $blue;
+        @media (hover: hover) {
+            &:hover:not(:disabled) {
+                background-color: $blue;
+                color: white;
+            }
         }
 
         &:disabled {
             background-color: #B6B6B6;
-            color: white;
+            color: $backgroundcolor;
             cursor: not-allowed;
         }
     }
@@ -142,26 +150,33 @@
     flex-direction: column;
     align-items: start;
     gap: 10px;
-    height: 52px;
+    min-height: 52px;
 
     .agreement {
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
         gap: 8px;
         color: white;
 
         a {
-            text-decoration: none;
-            color: $purple
+            color: $lightblue;
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
     }
 
 }
 
-.error-message {
-    color: red;
-    font-size: 12px;
+.error-message,
+.sendError {
+    color: #FF6B81;
+    font-size: 14px;
+}
+
+.sendError {
+    margin: 0;
+    font-size: 16px;
 }
 
 .input-container {
@@ -201,12 +216,20 @@
     width: 24px;
     height: 24px;
     justify-content: center;
+    flex-shrink: 0;
     border-radius: 100%;
     overflow: visible;
 
-    &:hover {
-        background-color: $alternative;
+    @media (hover: hover) {
+        &:hover {
+            background-color: $alternative;
+        }
     }
+}
+
+.custom-checkbox input:focus-visible + label {
+    outline: 2px solid $lightblue;
+    outline-offset: 3px;
 }
 
 
@@ -269,10 +292,19 @@ input:-internal-autofill-selected {
     bottom: 45px;
     cursor: pointer;
     width: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
 
-    &:hover {
-        transform: scale(1.1);
-        content: url(./../../../assets/img/contact/gouphover.png);
+    img {
+        display: block;
+        width: 100%;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            transform: scale(1.1);
+        }
     }
 }
 
@@ -288,20 +320,24 @@ input:-internal-autofill-selected {
 
 .confirmation{
     border-style: unset;
-    width: 260px;
-    height: 58px;
+    width: fit-content;
+    max-width: 90%;
+    min-height: 58px;
+    padding: 10px 24px;
+    margin: 0 auto;
     border-radius: 10px;
     background-color: #4B47FF;
     font-size: 23px;
     color: white;
-    white-space: nowrap;
+    text-align: center;
     display: flex;
     justify-content: center;
     align-items: center;
     box-shadow: 4px 4px 4px 0px rgba(0, 0, 0, 0.2509803922);
     position: absolute;
-   bottom: 20%;
-   left: calc(50% - 130px);
+    bottom: 20%;
+    left: 0;
+    right: 0;
 
     z-index: 10000;
 }

@@ -1,7 +1,7 @@
 @import './../../styles.scss';
 
 .impressum {
-    height: calc(100vh - 290px);
+    min-height: calc(100vh - 290px);
     display: flex;
     align-items: center;
     padding: 100px 5vw 20px;
@@ -23,8 +23,12 @@
     transition: all 125ms;
 
     @media (max-width:650px) {
-        height: calc(100vh - 100px - 380px);
-        bottom: 380px;
+        padding: 40px 0;
+    }
+
+    .pageTitle {
+        font-size: 1.5em;
+        margin: 0.83em 0;
     }
 
     span,
@@ -34,9 +38,15 @@
         text-decoration: none;
     }
 
-    img {
+    span a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .close {
         cursor: pointer;
         position: absolute;
+        line-height: 0;
         top: 44px;
         right: 44px;
 

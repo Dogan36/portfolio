@@ -2,93 +2,102 @@
 
     <div class="sectionHeader">
         <span></span>
-        <h1 translate>Contact</h1>
+        <h1>{{ 'Contact' | translate }}</h1>
     </div>
     <div class="contactContent">
         <div data-aos="fade-right" class="contactLeft">
-            <h2 translate>Got a problem to solve?</h2>
-            <p translate>Contact me through this form, I am interested in hearing you, knowing your ideas and
-                contributing to your projects with my work.</p>
-            <div><span translate>Need a Frontend developer? </span> <span translate>Contact me!</span></div>
+            <h2>{{ 'Contact.Heading' | translate }}</h2>
+            <p>{{ 'Contact.Text' | translate }}</p>
+            <p class="direct">{{ 'Contact.Direct' | translate }} <a href="mailto:mail@dogan-celik.com">mail&#64;dogan-celik.com</a></p>
         </div>
-        <form data-aos="fade-left" class="form" [formGroup]="myForm" (ngSubmit)="onSubmit(); false">
+        <form data-aos="fade-left" class="form" [formGroup]="myForm" (ngSubmit)="onSubmit(); false" novalidate>
             <div class="formField">
+                <label class="visually-hidden" for="contact-name">{{ 'Your name' | translate }}</label>
                 <div class="input-container">
-                    <input formControlName="name" placeholder="{{ 'Your name' | translate }}" required [ngClass]="{
+                    <input id="contact-name" formControlName="name" autocomplete="name" placeholder="{{ 'Your name' | translate }}" required
+                        [attr.aria-invalid]="!!(myForm.get('name')?.touched && nameError)"
+                        [attr.aria-describedby]="myForm.get('name')?.touched && nameError ? 'contact-name-error' : null"
+                        [ngClass]="{
                       'borderRed': myForm.get('name')?.touched && nameError,
                       'borderGreen': myForm.get('name')?.valid && myForm.get('name')?.touched && !nameError
                     }">
                     <div *ngIf="myForm.get('name')?.touched" class="imgContainer">
-                        <img [ngClass]="{'flipped': myForm.get('name')?.valid,}" class="status-img"
-                            src="assets/img/contact/error.png" alt="Error">
-                        <img [ngClass]="{'flipped': myForm.get('name')?.invalid,}" class="status-img"
-                            src="assets/img/contact/done.png" alt="Checked">
+                        <img [ngClass]="{'flipped': myForm.get('name')?.valid}" class="status-img"
+                            src="assets/img/contact/error.png" alt="">
+                        <img [ngClass]="{'flipped': myForm.get('name')?.invalid}" class="status-img"
+                            src="assets/img/contact/done.png" alt="">
                     </div>
                 </div>
-                <span class="error-message" *ngIf="myForm.get('name')?.touched && nameError" translate>{{ nameError }}</span>
+                <span id="contact-name-error" class="error-message" *ngIf="myForm.get('name')?.touched && nameError">{{ nameError | translate }}</span>
             </div>
 
             <div class="formField">
+                <label class="visually-hidden" for="contact-email">{{ 'Your email' | translate }}</label>
                 <div class="input-container">
-                    <input formControlName="email" placeholder="{{ 'Your email' | translate }}" required
+                    <input id="contact-email" type="email" formControlName="email" autocomplete="email" placeholder="{{ 'Your email' | translate }}" required
+                        [attr.aria-invalid]="!!(myForm.get('email')?.touched && emailError)"
+                        [attr.aria-describedby]="myForm.get('email')?.touched && emailError ? 'contact-email-error' : null"
                         [class.borderRed]="myForm.get('email')?.touched && emailError"
                         [class.borderGreen]="myForm.get('email')?.valid && myForm.get('email')?.touched">
                     <div *ngIf="myForm.get('email')?.touched" class="imgContainer">
-                        <img [ngClass]="{'flipped': myForm.get('email')?.valid,}" class="status-img"
-                            src="assets/img/contact/error.png" alt="Error">
-                        <img [ngClass]="{'flipped': myForm.get('email')?.invalid,}" class="status-img"
-                            src="assets/img/contact/done.png" alt="Checked">
+                        <img [ngClass]="{'flipped': myForm.get('email')?.valid}" class="status-img"
+                            src="assets/img/contact/error.png" alt="">
+                        <img [ngClass]="{'flipped': myForm.get('email')?.invalid}" class="status-img"
+                            src="assets/img/contact/done.png" alt="">
                     </div>
                 </div>
-                <span class="error-message" *ngIf="myForm.get('email')?.touched && emailError" translate>{{ emailError }}</span>
+                <span id="contact-email-error" class="error-message" *ngIf="myForm.get('email')?.touched && emailError">{{ emailError | translate }}</span>
             </div>
 
             <div class="formField">
+                <label class="visually-hidden" for="contact-message">{{ 'Your message' | translate }}</label>
                 <div class="input-container">
-                    <textarea formControlName="message" placeholder="{{ 'Your message' | translate }}" required
+                    <textarea id="contact-message" formControlName="message" placeholder="{{ 'Your message' | translate }}" required
+                        [attr.aria-invalid]="!!(myForm.get('message')?.touched && messageError)"
+                        [attr.aria-describedby]="myForm.get('message')?.touched && messageError ? 'contact-message-error' : null"
                         [ngClass]="{
                     'borderRed': myForm.get('message')?.touched && messageError,
                     'borderGreen': myForm.get('message')?.valid && myForm.get('message')?.touched
                   }"></textarea>
 
                     <div *ngIf="myForm.get('message')?.touched" class="imgContainer">
-                        <img [ngClass]="{'flipped': myForm.get('message')?.valid,}" class="status-img"
-                            src="assets/img/contact/error.png" alt="Error">
-                        <img [ngClass]="{'flipped': myForm.get('message')?.invalid,}" class="status-img"
-                            src="assets/img/contact/done.png" alt="Checked">
+                        <img [ngClass]="{'flipped': myForm.get('message')?.valid}" class="status-img"
+                            src="assets/img/contact/error.png" alt="">
+                        <img [ngClass]="{'flipped': myForm.get('message')?.invalid}" class="status-img"
+                            src="assets/img/contact/done.png" alt="">
                     </div>
                 </div>
-                <span class="error-message" *ngIf="myForm.get('message')?.touched && messageError" translate>{{ messageError
-                    }}</span>
+                <span id="contact-message-error" class="error-message" *ngIf="myForm.get('message')?.touched && messageError">{{ messageError | translate }}</span>
             </div>
 
             <div class="agreementContainer">
                 <div class="agreement">
                     <div class="custom-checkbox">
-                        <input id="agreement" type="checkbox" formControlName="agreement">
-                        <label for="agreement"></label>
+                        <input id="agreement" type="checkbox" formControlName="agreement"
+                            [attr.aria-describedby]="myForm.get('agreement')?.touched && agreementError ? 'agreement-error' : null">
+                        <label for="agreement"><span class="visually-hidden">{{ "I've read the" | translate }} {{ 'privacy policy' | translate }} {{ 'and I agree to the processing of my data as outlined.' | translate }}</span></label>
                     </div>
-                    <span translate>I've read the <a routerLink="/data" href="" translate>privacy policy</a> and I
-                        agree to the processing of my data as outlined.</span>
+                    <span class="agreementText">{{ "I've read the" | translate }} <a routerLink="/data">{{ 'privacy policy' | translate }}</a> {{ 'and I agree to the processing of my data as outlined.' | translate }}</span>
                 </div>
-                <span class="error-message"
-                    *ngIf="myForm.get('agreement')?.touched && myForm.get('agreement')?.hasError('required')" translate>{{
-                    agreementError }}</span>
+                <span id="agreement-error" class="error-message"
+                    *ngIf="myForm.get('agreement')?.touched && agreementError">{{ agreementError | translate }}</span>
             </div>
 
-            <button type="submit" [disabled]="myForm.invalid" translate>Send Message :)</button>
+            <button type="submit" [disabled]="myForm.invalid">{{ 'Contact.Send' | translate }}</button>
+            <p class="sendError" role="alert" *ngIf="sendFailed">{{ 'Contact.SendFailed' | translate }}</p>
 
         </form>
     </div>
     <div class="shadowContainer">
-        <img src="assets/img/shadows/shadow10.png" alt="Shadow">
-
+        <img src="assets/img/shadows/shadow10.png" alt="">
     </div>
- 
-    <img class="scrollUp" (click)="scrollTo('startingPage')" src="assets/img/contact/goup.png" alt="Scroll up">
-    
-    @if(this.isVisibile){
+
+    <button type="button" class="scrollUp" (click)="scrollTo('startingPage')" [attr.aria-label]="'Contact.ScrollUp' | translate">
+        <img src="assets/img/contact/goup.png" alt="">
+    </button>
+
+    @if (isVisibile) {
     <div class="confirmationOverlay"></div>
-    <div data-aos="fade-up" class="confirmation" translate>E-mail has been sent</div>
-}
+    <div data-aos="fade-up" class="confirmation" role="alert">{{ 'Contact.Sent' | translate }}</div>
+    }
 </section>

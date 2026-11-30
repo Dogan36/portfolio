@@ -1,37 +1,39 @@
 <header #header>
 
-  <img routerLink="/" (click)="scrollTo('startingPage')" class="logo" src="assets/img/logo/logoSmall.png" width="85.6"
-    height="80" alt="Logo">
+  <a routerLink="/" (click)="scrollTo('startingPage')" class="logoLink" [attr.aria-label]="'Header.Home' | translate">
+    <img class="logo" src="assets/img/logo/logoSmall.png" width="85.6" height="80" alt="">
+  </a>
   <div class="headerRight">
-    @if(router.url == '/'){
-    <a (click)="scrollTo('aboutMe')" [ngClass]="{ 'active': activeSection === 'aboutMe' }" translate>About me</a>
-    <a (click)="scrollTo('skills')" [ngClass]="{ 'active': activeSection === 'skills' }" translate>Skills</a>
-    <a (click)="scrollTo('portfolio')" [ngClass]="{ 'active': activeSection === 'portfolio' }" translate>Portfolio</a>
-    <div (click)="toggleBurger()" class="burgerMenu" [ngClass]="{'active': burgerMenuOpen === true}">
+    @if (router.url == '/') {
+    <nav class="desktopNav" [attr.aria-label]="'Header.Menu' | translate">
+      <a href="#aboutMe" (click)="$event.preventDefault(); scrollTo('aboutMe')" [ngClass]="{ 'active': activeSection === 'aboutMe' }">{{ 'About me' | translate }}</a>
+      <a href="#skills" (click)="$event.preventDefault(); scrollTo('skills')" [ngClass]="{ 'active': activeSection === 'skills' }">{{ 'Skills' | translate }}</a>
+      <a href="#portfolio" (click)="$event.preventDefault(); scrollTo('portfolio')" [ngClass]="{ 'active': activeSection === 'portfolio' }">{{ 'Portfolio' | translate }}</a>
+      <a href="#contact" (click)="$event.preventDefault(); scrollTo('contact')" [ngClass]="{ 'active': activeSection === 'contact' }">{{ 'Contact' | translate }}</a>
+    </nav>
+    <button type="button" (click)="toggleBurger()" class="burgerMenu" [ngClass]="{'active': burgerMenuOpen === true}"
+      aria-controls="mobile-menu" [attr.aria-expanded]="burgerMenuOpen" [attr.aria-label]="'Header.Menu' | translate">
       <b></b>
       <b></b>
       <b></b>
-    </div>
+    </button>
     }
 
-    <div class="imgContainer" (click)="languagesService.changeSiteLanguage()">
+    <button type="button" class="imgContainer" (click)="languagesService.changeSiteLanguage()"
+      [attr.aria-label]="'Header.SwitchLanguage' | translate">
       <img class="status-img" [ngClass]="{'flipped': languagesService.currentLanguage == 'de'}"
-        src="assets/img/header/gerFlag.png" alt="Error">
+        src="assets/img/header/gerFlag.png" alt="">
       <img class="status-img" [ngClass]="{'flipped': languagesService.currentLanguage == 'en'}"
-        src="assets/img/header/gbFlag.png" alt="Checked">
-    </div>
+        src="assets/img/header/gbFlag.png" alt="">
+    </button>
   </div>
 
-  <div class="headerMobile" [ngClass]="{'active': burgerMenuOpen === true}">
+  <nav id="mobile-menu" class="headerMobile" [ngClass]="{'active': burgerMenuOpen === true}" [attr.aria-label]="'Header.Menu' | translate">
     <div class="headerMobileContent">
-      <a (click)="scrollTo('aboutMe'); toggleBurgerWithDelay()" [ngClass]="{ 'active': activeSection === 'aboutMe' }"
-        translate>About me</a>
-      <a (click)="scrollTo('skills'); toggleBurgerWithDelay()" [ngClass]="{ 'active': activeSection === 'skills' }"
-        translate>Skills</a>
-      <a (click)="scrollTo('portfolio'); toggleBurgerWithDelay()"
-        [ngClass]="{ 'active': activeSection === 'portfolio' }" translate>Portfolio</a>
-      <a (click)="scrollTo('contact'); toggleBurgerWithDelay()" [ngClass]="{ 'active': activeSection === 'contact' }"
-        translate>Contact</a>
+      <a href="#aboutMe" (click)="$event.preventDefault(); scrollTo('aboutMe'); toggleBurgerWithDelay()" [ngClass]="{ 'active': activeSection === 'aboutMe' }">{{ 'About me' | translate }}</a>
+      <a href="#skills" (click)="$event.preventDefault(); scrollTo('skills'); toggleBurgerWithDelay()" [ngClass]="{ 'active': activeSection === 'skills' }">{{ 'Skills' | translate }}</a>
+      <a href="#portfolio" (click)="$event.preventDefault(); scrollTo('portfolio'); toggleBurgerWithDelay()" [ngClass]="{ 'active': activeSection === 'portfolio' }">{{ 'Portfolio' | translate }}</a>
+      <a href="#contact" (click)="$event.preventDefault(); scrollTo('contact'); toggleBurgerWithDelay()" [ngClass]="{ 'active': activeSection === 'contact' }">{{ 'Contact' | translate }}</a>
     </div>
-  </div>
+  </nav>
 </header>

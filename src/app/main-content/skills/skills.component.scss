@@ -85,9 +85,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: end;
-    width: 88px;
-    height: 100px;
+    justify-content: start;
+    width: 100px;
+    min-height: 100px;
     text-align: center;
     gap: 10px;
     transition:  all .125s ease-in-out;
@@ -100,10 +100,15 @@
 
     span {
         font-size: 16px;
+        line-height: 1.2;
         color: white;
-        white-space: nowrap;
     }
 
+    @media (hover: hover) {
+        &:hover {
+            gap: 20px;
+        }
+    }
 }
 
 .getInTouch{
@@ -125,10 +130,11 @@
        display: none;
     }
 
-    &:hover {
-        background-color: $blue;
-        color:white
-
+    @media (hover: hover) {
+        &:hover {
+            background-color: $blue;
+            color: white;
+        }
     }
 
     &:active {
@@ -158,10 +164,11 @@
         order:3
     }
 
-    &:hover {
-        background-color: $blue;
-        color: white;
-
+    @media (hover: hover) {
+        &:hover {
+            background-color: $blue;
+            color: white;
+        }
     }
 
     &:active {

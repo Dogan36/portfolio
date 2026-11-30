@@ -1,20 +1,26 @@
 <footer id="footer" class="footer content">
     <div class="footerContent">
         <div class="footerLeft">
-            <img routerLink="/" (click)="scrollTo('startingPage')" src="assets/img/logo/logoSmall.png" alt="Logo">
-            @if(router.url !== '/imprint'){<span class="imprint  imprintDesktop" routerLink="/imprint/" translate>Imprint</span>}
+            <a routerLink="/" (click)="scrollTo('startingPage')" class="logoLink" [attr.aria-label]="'Header.Home' | translate">
+                <img src="assets/img/logo/logoSmall.png" alt="">
+            </a>
+            <div class="legal legalDesktop">
+                @if (router.url !== '/imprint') {<a class="legalLink" routerLink="/imprint">{{ 'Imprint' | translate }}</a>}
+                @if (router.url !== '/data') {<a class="legalLink" routerLink="/data">{{ 'Privacy policy' | translate }}</a>}
+            </div>
         </div>
-        <span class="footerMiddle">&#169; Doğan Çelik 2025</span>
+        <span class="footerMiddle">&#169; Doğan Çelik {{ year }}</span>
         <div class="icons">
-            <a href="https://github.com/Dogan36" target="_blank"><img
-                    src="assets/img/startingPage/githubButton.png" alt="Github"></a>
-            <a href="https://www.linkedin.com/in/do%C4%9Fan-%C3%A7elik-29a412235/" target="_blank"><img
+            <a href="https://github.com/Dogan36" target="_blank" rel="noopener noreferrer"><img
+                    src="assets/img/startingPage/githubButton.png" alt="GitHub"></a>
+            <a href="https://www.linkedin.com/in/do%C4%9Fan-%C3%A7elik-29a412235/" target="_blank" rel="noopener noreferrer"><img
                     src="assets/img/startingPage/linkedInButton.png" alt="LinkedIn"></a>
             <a href="mailto:mail@dogan-celik.com"><img src="assets/img/startingPage/emailButton.png"
-                    alt="Mail"></a>
+                    [alt]="'Footer.Mail' | translate"></a>
         </div>
-        @if(router.url !== '/imprint'){<span class="imprint imprintMobile" routerLink="/imprint/" translate>Imprint</span>}
+        <div class="legal legalMobile">
+            @if (router.url !== '/imprint') {<a class="legalLink" routerLink="/imprint">{{ 'Imprint' | translate }}</a>}
+            @if (router.url !== '/data') {<a class="legalLink" routerLink="/data">{{ 'Privacy policy' | translate }}</a>}
+        </div>
     </div>
-
-   
 </footer>

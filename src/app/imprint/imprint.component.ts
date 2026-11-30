@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { NgxTranslateModule } from '../translate/translate.module';
 import {Title} from "@angular/platform-browser";
 @Component({
   selector: 'app-imprint',
   standalone: true,
-  imports: [NgxTranslateModule],
+  imports: [NgxTranslateModule, RouterLink],
   templateUrl: './imprint.component.html',
   styleUrl: './imprint.component.scss'
 })

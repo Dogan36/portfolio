@@ -3,11 +3,11 @@
 .footer {
     position: relative;
     border-top: 4px solid $purple;
-    height: 290px;
+    min-height: 290px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 0 5vw;
+    padding: 40px 5vw;
 
  
   
@@ -28,15 +28,16 @@
     display: flex;
     align-items: center;
     flex-direction: column;
+    gap: 8px;
+
+    .logoLink {
+        display: block;
+        line-height: 0;
+    }
 
     img {
         height: 50px;
-        cursor: pointer;
     }
-
-    ;
-
-
 }
 
 .footerMiddle {
@@ -58,38 +59,42 @@
 
     img {
         height: 30px;
-        transition: all 125ms;
+        transition: height 125ms;
+    }
 
-        &:hover {
+    @media (hover: hover) {
+        a:hover img {
             height: 40px;
         }
     }
 }
 
-.imprint {
-    cursor: pointer;
+.legal {
+    display: none;
+    gap: 20px;
+}
+
+.legalLink {
     color: white;
     font-size: 16px;
+    text-decoration: none;
 
-    display: none;
-     &:hover {
-        color: $purple
-    }
-
-    @media (max-width: 650px) {
-        position: absolute;
-        top: 320px
+    @media (hover: hover) {
+        &:hover {
+            color: $lightblue;
+            text-decoration: underline;
+        }
     }
 }
 
-.imprintMobile {
-    @media (max-width: 650px) {
-        display: block !important
+.legalDesktop {
+    @media (min-width: 651px) {
+        display: flex;
     }
 }
 
-.imprintDesktop {
-    @media (min-width: 650px) {
-        display: block !important
+.legalMobile {
+    @media (max-width: 650px) {
+        display: flex;
     }
 }

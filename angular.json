@@ -27,6 +27,7 @@
             "inlineStyleLanguage": "scss",
             "assets": [
               "src/favicon.png",
+              "src/.htaccess",
               "src/assets"
             ],
             "styles": [

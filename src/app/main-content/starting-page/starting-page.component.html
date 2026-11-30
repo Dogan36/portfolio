@@ -2,8 +2,11 @@
   <div class="sectionContent">
     <div class="mainContent">
       <div class="picture">
-        <img src="assets/img/startingPage/picture.png" alt="Dogan Celik" />
-        <img src="assets/img/shadows/shadow1.png" alt="Shadow" />
+        <img
+          src="assets/img/startingPage/picture.png"
+          [alt]="'Hero.PhotoAlt' | translate"
+        />
+        <img src="assets/img/shadows/shadow1.png" alt="" />
       </div>
       <div class="introduction">
         <div class="iAm">
@@ -14,22 +17,21 @@
             [ngClass]="{
               iAmLeftDE: this.languagesService.currentLanguage == 'de'
             }"
-            translate
           >
-            I am
+            {{ 'Hero.IAm' | translate }}
           </div>
           <div class="iAmRight">
             <h1 data-aos="fade-down" data-aos-delay="400" class="name">
               Doğan Çelik
             </h1>
             <div data-aos="fade-up" data-aos-delay="800">
-              <span class="morphing-text">{{ currentJobTitle }}</span>
+              <p class="jobTitle">{{ 'Hero.Role' | translate }}</p>
             </div>
           </div>
         </div>
         <div data-aos="flip-down" data-aos-delay="1600">
-          <button (click)="scrollTo('contact')" class="letsTalk">
-            Let's talk!
+          <button type="button" (click)="scrollTo('contact')" class="letsTalk">
+            {{ 'Hero.LetsTalk' | translate }}
           </button>
         </div>
       </div>
@@ -43,33 +45,35 @@
       >
         <div class="line"></div>
         <div class="icons">
-          <a href="https://github.com/Dogan36" target="_blank"
-            ><img src="assets/img/startingPage/githubButton.png" alt="Github"
+          <a
+            href="https://github.com/Dogan36"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><img src="assets/img/startingPage/githubButton.png" alt="GitHub"
           /></a>
           <a
             href="https://www.linkedin.com/in/do%C4%9Fan-%C3%A7elik-29a412235/"
             target="_blank"
+            rel="noopener noreferrer"
             ><img
               src="assets/img/startingPage/linkedInButton.png"
               alt="LinkedIn"
           /></a>
           <a href="mailto:mail@dogan-celik.com"
-            ><img src="assets/img/startingPage/emailButton.png" alt="Mail"
+            ><img
+              src="assets/img/startingPage/emailButton.png"
+              [alt]="'Footer.Mail' | translate"
           /></a>
         </div>
         <a class="mail" href="mailto:mail@dogan-celik.com"
           >mail&#64;dogan-celik.com</a
         >
       </div>
-      <div (click)="scrollTo('aboutMe')" class="scrollDown">
-        <img src="" alt="Scroll Down" />
-        <span translate>Scroll down</span>
-      </div>
+      <button type="button" (click)="scrollTo('aboutMe')" class="scrollDown">
+        <img src="assets/img/startingPage/arrowDown.svg" alt="" />
+        <span>{{ 'Hero.ScrollDown' | translate }}</span>
+      </button>
     </div>
-    <img
-      class="curtain2"
-      src="assets/img/startingPage/curtain2.png"
-      alt="Curtain"
-    />
+    <img class="curtain2" src="assets/img/startingPage/curtain2.png" alt="" />
   </div>
 </section>

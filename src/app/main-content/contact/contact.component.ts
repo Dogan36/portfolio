@@ -18,6 +18,7 @@ export class ContactComponent {
   mailTest = false;
   http = inject(HttpClient)
   isVisibile: boolean = false
+  sendFailed = false;
 
   constructor(private fb: FormBuilder, private renderer: Renderer2,
     private el: ElementRef,) {
@@ -63,13 +64,14 @@ export class ContactComponent {
 
   onSubmit() {
     if (this.myForm.valid) {
+      this.sendFailed = false;
       this.http.post(this.post.endPoint, this.post.body(this.myForm.value))
         .subscribe({
           next: (response) => {
             this.myForm.reset();
           },
           error: (error) => {
-            console.error(error);
+            this.sendFailed = true;
           },
           complete: () => this.showConfirmation()
         });
@@ -79,7 +81,7 @@ export class ContactComponent {
   get nameError() {
     const nameControl = this.myForm.get('name');
     if (nameControl?.hasError('required')) {
-      return 'Your name is required';
+      return 'Contact.Error.Name';
     }
     return '';
   }
@@ -87,10 +89,10 @@ export class ContactComponent {
   get emailError() {
     const emailControl = this.myForm.get('email');
     if (emailControl?.hasError('required')) {
-      return 'Your email is required';
+      return 'Contact.Error.EmailRequired';
     }
     if (emailControl?.hasError('email')) {
-      return 'Invalid email format';
+      return 'Contact.Error.EmailInvalid';
     }
     return '';
   }
@@ -98,24 +100,21 @@ export class ContactComponent {
   get messageError() {
     const messageControl = this.myForm.get('message');
     if (messageControl?.hasError('required')) {
-      return 'Your message is empty';
+      return 'Contact.Error.Message';
     }
     return '';
   }
 
   get agreementError() {
     const agreementControl = this.myForm.get('agreement');
-    if (agreementControl?.hasError('requiredTrue')) {
-      return '';
+    if (agreementControl?.hasError('required')) {
+      return 'Contact.Error.Agreement';
     }
-    return 'Please accept the privacy policy';
+    return '';
   }
 
   scrollTo(section: string): void {
-    const element = document.getElementById(section);
-    if (element) {
-      element.scrollIntoView();
-    }
+    document.getElementById(section)?.scrollIntoView();
   }
 
   showConfirmation() {

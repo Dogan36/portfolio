@@ -22,9 +22,24 @@ header {
   background-color: $backgroundcolor;
   z-index: 999;
 
+  .logoLink {
+    display: block;
+    line-height: 0;
+  }
+
   .logo {
     height: 80px;
-    cursor: pointer;
+    width: auto;
+  }
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+
+  @media (max-width:700px) {
+    display: none;
   }
 }
 
@@ -41,12 +56,10 @@ header {
     position: relative;
     cursor: pointer;
 
-    @media (max-width:700px) {
-      display: none;
-    }
-
-    &:hover {
-      color: $purple;
+    @media (hover: hover) {
+      &:hover {
+        color: $lightblue;
+      }
     }
 
     &:after {
@@ -80,9 +93,12 @@ header {
     color: white;
     font-size: 23px;
     position: relative;
+    text-decoration: none;
 
-    &:hover {
-      color: $purple;
+    @media (hover: hover) {
+      &:hover {
+        color: $lightblue;
+      }
     }
 
     &:after {
@@ -111,6 +127,9 @@ header {
   margin-top: -(9px);
   width: 41px;
   height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
 
   @media (max-width:700px) {
@@ -163,7 +182,8 @@ header {
   background: white;
   top: $headerHeight;
   right: 0;
-  transition: all 0.125s ease-in-out;
+  visibility: hidden;
+  transition: width 0.125s ease-in-out, visibility 0.125s;
   background-color: $darkBlue;
   display: flex;
   align-items: center;
@@ -171,6 +191,7 @@ header {
 
   &.active {
     width: 100vw;
+    visibility: visible;
   }
 }
 
@@ -183,6 +204,9 @@ header {
   position: relative;
   height: 45px;
   width: 45px;
+  padding: 0;
+  border: 0;
+  background: none;
   backface-visibility: hidden;
 }
 

@@ -1,14 +1,15 @@
-
 <div class="impressum content">
-<div class="impressumContent">
-    <h2 translate>Imprint</h2>
-    <h2 translate>Information according to § 5 TMG (German Telemedia Act)</h2>
-    <span>Doğan Çelik<br>
-        Therese-Giehse-Allee 91 <br>
-        81739 München</span>
-    <h2 tranlate>Contact</h2>
-    <span>Telefon: <a href="">0176 388 30 388</a></span>
-    <span>E-Mail: <a href="mailto:mail@dogan-celik.com">mail&#64;dogan-celik.com</a> </span>
-    <img routerLink="/" class="close" src="assets/img/footer/close.png" alt="Close">
-</div>
+    <div class="impressumContent">
+        <h1 class="pageTitle">{{ 'Imprint' | translate }}</h1>
+        <h2>{{ 'Information according to § 5 TMG (German Telemedia Act)' | translate }}</h2>
+        <span>Doğan Çelik<br>
+            Therese-Giehse-Allee 91 <br>
+            81739 München</span>
+        <h2>{{ 'Contact' | translate }}</h2>
+        <span>{{ 'Imprint.Phone' | translate }}: <a href="tel:+4917638830388">0176 388 30 388</a></span>
+        <span>E-Mail: <a href="mailto:mail@dogan-celik.com">mail&#64;dogan-celik.com</a></span>
+        <a routerLink="/" class="close" [attr.aria-label]="'Imprint.Close' | translate">
+            <img src="assets/img/footer/close.png" alt="">
+        </a>
+    </div>
 </div>

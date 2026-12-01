@@ -3,15 +3,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Meta, Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { HeroComponent } from './hero/hero.component';
-import { LeitsatzComponent } from './leitsatz/leitsatz.component';
 import { ProjekteComponent } from './projekte/projekte.component';
 import { WerdegangComponent } from './werdegang/werdegang.component';
 import { ContactComponent } from './contact/contact.component';
 
 @Component({
   selector: 'app-main-content',
+  imports: [HeroComponent, WerdegangComponent, ProjekteComponent, ContactComponent],
   standalone: true,
-  imports: [HeroComponent, LeitsatzComponent, ProjekteComponent, WerdegangComponent, ContactComponent],
   templateUrl: './main-content.component.html',
   styleUrl: './main-content.component.scss'
 })

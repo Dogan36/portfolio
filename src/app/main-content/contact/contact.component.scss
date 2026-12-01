@@ -8,7 +8,7 @@
   width: 100%;
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 120px); align-items: start;
 }
-h2 { font-size: var(--step-3); font-weight: 600; line-height: 1.1; letter-spacing: -.015em; max-width: 16ch; }
+h2 { font-size: var(--step-3); font-weight: 600; line-height: 1.1; letter-spacing: -.015em; max-width: 18ch; }
 .intro p { margin-top: 20px; max-width: 42ch; color: rgba(255, 255, 255, .82); }
 .intro a, .check a { color: #fff; text-underline-offset: 4px; }
 form { display: grid; gap: 22px; }

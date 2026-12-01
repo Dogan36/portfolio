@@ -2,8 +2,9 @@
 <header class="bar">
   <a class="name" routerLink="/" [attr.aria-label]="'Header.Home' | translate">Doğan Çelik</a>
   <nav id="hauptmenue" [class.open]="menuOpen" [attr.aria-label]="'Header.Nav' | translate">
-    <a routerLink="/" fragment="projekte" (click)="closeMenu()">{{ 'Header.Projects' | translate }}</a>
     <a routerLink="/" fragment="werdegang" (click)="closeMenu()">{{ 'Header.Background' | translate }}</a>
+    <a routerLink="/" fragment="faehigkeiten" (click)="closeMenu()">{{ 'Header.Skills' | translate }}</a>
+    <a routerLink="/" fragment="projekte" (click)="closeMenu()">{{ 'Header.Projects' | translate }}</a>
     <a routerLink="/" fragment="kontakt" (click)="closeMenu()">{{ 'Header.Contact' | translate }}</a>
   </nav>
   <div class="tools">

@@ -10,5 +10,5 @@ import { NgxTranslateModule } from '../../translate/translate.module';
 })
 export class WerdegangComponent {
   minntItems = [1, 2, 3, 4, 5];
-  skills = ['Frontend', 'Backend', 'Ops', 'Project', 'Also'];
+  skills = ['Project', 'Method', 'Frontend', 'Backend', 'Ops', 'Also'];
 }

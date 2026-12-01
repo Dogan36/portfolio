@@ -1,24 +1,16 @@
-<section class="hero">
-  <div class="bundle" aria-hidden="true">
-    @for (s of sheets; track s; let n = $index) {
-      <div class="sheet s-{{ s }}" [style.--n]="n">
-        <img [src]="'assets/img/projects/' + s + '-800.webp'"
-             [attr.srcset]="'assets/img/projects/' + s + '-800.webp 800w, assets/img/projects/' + s + '-1600.webp 1600w'"
-             sizes="(max-width: 600px) 60vw, 38vw" width="1600" height="1000" alt=""
-             [attr.fetchpriority]="n === 0 ? 'high' : null" [attr.loading]="n < 2 ? null : 'lazy'">
-      </div>
-    }
-  </div>
+<section class="hero wrap" aria-labelledby="hero-titel">
   <div class="copy">
-    <h1>
-      @for (w of words$ | async; track i; let i = $index) {
-        <span class="w" [style.--i]="i">{{ w }}</span>{{ ' ' }}
-      }
+    <h1 id="hero-titel">
+      <span class="name">Doğan Çelik</span>
+      <span class="role">{{ 'Hero.Role' | translate }}</span>
     </h1>
-    <p class="avail">{{ 'Hero.Available' | translate }}</p>
+    <p class="text">{{ 'Hero.Text' | translate }}</p>
+    <p class="avail"><span class="dot" aria-hidden="true"></span>{{ 'Hero.Available' | translate }}</p>
     <div class="act">
       <a class="btn" routerLink="/" fragment="kontakt">{{ 'Hero.Cta' | translate }}</a>
       <a class="q" href="assets/cv/Dogan_Celik_Lebenslauf.pdf" download>{{ 'Hero.Cv' | translate }}</a>
     </div>
   </div>
+  <img class="portrait" src="assets/img/aboutMe/foto.png" width="422" height="591" fetchpriority="high"
+       [alt]="'Career.PortraitAlt' | translate">
 </section>

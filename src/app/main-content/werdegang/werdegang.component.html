@@ -1,33 +1,33 @@
-<section id="werdegang" class="werdegang wrap" aria-labelledby="werdegang-titel">
-  <div class="intro">
-    <img src="assets/img/aboutMe/foto.png" width="422" height="591" loading="lazy" decoding="async" [alt]="'Career.PortraitAlt' | translate">
-    <div>
-      <h2 id="werdegang-titel">{{ 'Career.Title' | translate }}</h2>
-      <p>{{ 'Career.Text' | translate }}</p>
-      <a class="cv" href="assets/cv/Dogan_Celik_Lebenslauf.pdf" download>{{ 'Hero.Cv' | translate }}</a>
-    </div>
-  </div>
+<section id="werdegang" class="block wrap" aria-labelledby="werdegang-titel">
+  <h2 id="werdegang-titel">{{ 'Career.Title' | translate }}</h2>
   <ol class="rows">
     <li class="row">
+      <span class="mono when">{{ 'Career.Minnt.When' | translate }}</span>
       <div>
         <h3>{{ 'Career.Minnt.Title' | translate }}</h3>
+        <p class="where">{{ 'Career.Minnt.Where' | translate }}</p>
         <ul class="tasks">
           @for (i of minntItems; track i) { <li>{{ 'About.Job.Item' + i | translate }}</li> }
         </ul>
       </div>
-      <span class="mono when">{{ 'Career.Minnt.When' | translate }}</span>
     </li>
     <li class="row">
+      <span class="mono when">{{ 'Career.Academy.When' | translate }}</span>
       <div>
         <h3>{{ 'Career.Academy.Title' | translate }}</h3>
-        <p>{{ 'Career.Academy.Text' | translate }}</p>
+        <p class="where">{{ 'Career.Academy.Where' | translate }}</p>
+        <p class="note">{{ 'Career.Academy.Text' | translate }}</p>
       </div>
-      <span class="mono when">{{ 'Career.Academy.When' | translate }}</span>
     </li>
   </ol>
+  <a class="cv" href="assets/cv/Dogan_Celik_Lebenslauf.pdf" download>{{ 'Hero.Cv' | translate }}</a>
+</section>
+
+<section id="faehigkeiten" class="block wrap" aria-labelledby="faehigkeiten-titel">
+  <h2 id="faehigkeiten-titel">{{ 'Career.Skills.Title' | translate }}</h2>
   <dl class="skills">
     @for (s of skills; track s) {
-      <div class="row"><dt>{{ 'Career.Skills.' + s + '.Label' | translate }}</dt><dd>{{ 'Career.Skills.' + s + '.Value' | translate }}</dd></div>
+      <div class="skill"><dt>{{ 'Career.Skills.' + s + '.Label' | translate }}</dt><dd>{{ 'Career.Skills.' + s + '.Value' | translate }}</dd></div>
     }
   </dl>
 </section>

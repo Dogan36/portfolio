@@ -1,40 +1,20 @@
-import { ApplicationConfig } from '@angular/core';
-import { routes } from './app.routes';
+import { ApplicationConfig, importProvidersFrom } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
-import { importProvidersFrom } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
-import { TranslateLoader } from '@ngx-translate/core';
-import { HttpLoaderFactory } from './translate/translate.module';
-import { HttpClient } from '@angular/common/http';
-import {
-  InMemoryScrollingFeature,
-  InMemoryScrollingOptions,
-  provideRouter,
-  withInMemoryScrolling,
-} from '@angular/router';
-
-
-const scrollConfig: InMemoryScrollingOptions = {
-  scrollPositionRestoration: 'top',
-  anchorScrolling: 'enabled',
-};
-
-const inMemoryScrollingFeature: InMemoryScrollingFeature =
-  withInMemoryScrolling(scrollConfig);
+import { provideClientHydration } from '@angular/platform-browser';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { routes } from './app.routes';
+import { StaticTranslateLoader } from './translate/translate.module';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideRouter(routes, inMemoryScrollingFeature),
+    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' })),
+    provideClientHydration(),
     provideHttpClient(),
     importProvidersFrom(
       TranslateModule.forRoot({
-        loader: {
-          provide: TranslateLoader,
-          useFactory: HttpLoaderFactory,
-          deps: [HttpClient],
-        },
+        loader: { provide: TranslateLoader, useClass: StaticTranslateLoader },
       })
     ),
   ],
 };
-

@@ -1,15 +1,16 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { HttpClientModule, HttpClient } from '@angular/common/http';
-import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
-import { LanguagesService } from '../languages.service';
-export function HttpLoaderFactory(http: HttpClient) {
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { Observable, of } from 'rxjs';
+import de from '../../assets/i18n/de.json';
+import en from '../../assets/i18n/en.json';
 
-  return new TranslateHttpLoader(http,
-    './assets/i18n/',
-    '.json');
+// Translations are bundled instead of fetched, so the build-time prerender has every text without a server.
+export class StaticTranslateLoader implements TranslateLoader {
+  getTranslation(lang: string): Observable<Record<string, string>> {
+    return of(lang === 'en' ? en : de);
+  }
 }
+
 @NgModule({
   exports: [TranslateModule],
 })

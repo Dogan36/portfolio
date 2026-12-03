@@ -1,17 +1,28 @@
-<section id="projekte" class="projekte wrap" aria-labelledby="projekte-titel">
-  <header class="head">
-    <h2 id="projekte-titel">{{ 'Projects.Title' | translate }}</h2>
-    <p>{{ 'Projects.Sub' | translate }}</p>
-  </header>
-  <ul class="list">
-    @for (p of projects; track p.key) {
-      <li class="item">
-        <img class="shot" [src]="'assets/img/projects/' + p.img + '-800.webp'" width="800" height="500"
-             loading="lazy" decoding="async" [alt]="'Projects.' + p.key + '.Alt' | translate">
+<section id="projekte" class="projekte" aria-labelledby="projekte-titel">
+  <div class="wrap">
+    <header class="head">
+      <h2 id="projekte-titel">{{ 'Projects.Title' | translate }}</h2>
+      <p>{{ 'Projects.Sub' | translate }}</p>
+    </header>
+    @for (p of projects; track p.key; let i = $index) {
+      <article class="item" [class.flip]="i % 2 === 1" [attr.aria-labelledby]="'projekt-' + p.img">
+        <span class="giant" aria-hidden="true"><span>{{ p.giant }}</span></span>
+        <figure class="frame">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">{{ host(p.live) }}</span></div>
+          <img class="shot" [src]="'assets/img/projects/' + p.img + '-1600.webp'"
+               [attr.srcset]="'assets/img/projects/' + p.img + '-800.webp 800w, assets/img/projects/' + p.img + '-1600.webp 1600w'"
+               sizes="(max-width: 834px) 100vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async"
+               [alt]="'Projects.' + p.key + '.Alt' | translate">
+        </figure>
         <div class="text">
-          <h3>{{ p.name }}</h3>
+          <p class="num mono" aria-hidden="true">0{{ i + 1 }} / 0{{ projects.length }}</p>
+          <h3 [id]="'projekt-' + p.img">{{ p.name }}</h3>
           <p>{{ 'Projects.' + p.key + '.Text' | translate }}</p>
-          <p class="stack mono">{{ p.stack.join(', ') }}</p>
+          <dl class="build">
+            @for (b of p.build; track b.layer) {
+              <div><dt>{{ 'Tech.' + b.layer + '.Label' | translate }}</dt><dd class="mono">{{ b.tools }}</dd></div>
+            }
+          </dl>
           <ul class="links">
             <li><a [href]="p.live" target="_blank" rel="noopener">{{ p.liveLabel | translate }}<span class="visually-hidden"> {{ p.name }} {{ 'NewTab' | translate }}</span></a></li>
             @for (c of p.code; track c.url) {
@@ -19,7 +30,7 @@
             }
           </ul>
         </div>
-      </li>
+      </article>
     }
-  </ul>
+  </div>
 </section>

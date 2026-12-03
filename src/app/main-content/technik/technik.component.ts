@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgxTranslateModule } from '../../translate/translate.module';
 
-// job: used on the job at Minnt (CV v6; Jira, Confluence, Figma and TypeScript per Doğan, 03.12.2026). Everything else comes from
+// job: used on the job at Minnt (CV v6; Jira, Confluence, Figma, TypeScript, PostgreSQL, Git and GitHub per Doğan, 03.12.2026). Everything else comes from
 // training and the training projects. key: translation key for German words; otherwise the name is the same in both languages.
 interface Tool { name: string; key?: string; job?: boolean }
 
@@ -20,9 +20,9 @@ export class TechnikComponent {
       { name: 'React' }, { name: 'Vue' }, { name: 'Bootstrap' }, { name: 'Material Design' }] },
     { key: 'Backend', tools: [
       { name: 'REST-APIs', key: 'Tool.Rest', job: true }, { name: 'Python' }, { name: 'Django' }, { name: 'Django REST Framework' }] },
-    { key: 'Data', tools: [{ name: 'PostgreSQL' }, { name: 'SQLite' }, { name: 'Redis' }, { name: 'Firebase' }] },
+    { key: 'Data', tools: [{ name: 'PostgreSQL', job: true }, { name: 'SQLite' }, { name: 'Redis' }, { name: 'Firebase' }] },
     { key: 'Ops', tools: [
-      { name: 'Docker' }, { name: 'Linux (Ubuntu)' }, { name: 'WSL' }, { name: 'Git und GitHub', key: 'Tool.Git' },
+      { name: 'Docker' }, { name: 'Linux (Ubuntu)' }, { name: 'WSL' }, { name: 'Git und GitHub', key: 'Tool.Git', job: true },
       { name: 'Google Cloud' }, { name: 'Heroku' }, { name: 'HTTP und SSL', key: 'Tool.Http' }] },
     { key: 'Design', tools: [{ name: 'Webflow', job: true }, { name: 'Figma', job: true }] },
     { key: 'Project', tools: [

@@ -1,0 +1,45 @@
+<section id="technik" class="technik wrap" [class.b]="variant() === 'b'" aria-labelledby="technik-titel">
+  @if (variant() === 'a') {
+    <header class="head">
+      <h2 id="technik-titel">{{ 'Tech.A.Title' | translate }}</h2>
+      <p>{{ 'Tech.A.Intro' | translate }}</p>
+    </header>
+    <dl class="rows">
+      @for (k of areas; track k) {
+        <div class="row">
+          <dt>{{ 'Tech.' + k + '.Label' | translate }}</dt>
+          <dd>
+            <p class="tools">{{ 'Tech.' + k + '.Tools' | translate }}</p>
+            <p class="use mono">{{ 'Tech.' + k + '.Use' | translate }}</p>
+          </dd>
+        </div>
+      }
+    </dl>
+  } @else {
+    <header class="head">
+      <h2 id="technik-titel">{{ 'Tech.B.Title' | translate }}</h2>
+      <p>{{ 'Tech.B.Intro' | translate }}</p>
+    </header>
+    <ol class="layers">
+      @for (k of layers; track k; let i = $index) {
+        <li class="layer">
+          <span class="num mono" aria-hidden="true">0{{ i + 1 }}</span>
+          <h3>{{ 'Tech.' + k + '.Label' | translate }}</h3>
+          <p class="tools">{{ 'Tech.' + k + '.Tools' | translate }}</p>
+          <p class="use mono">{{ 'Tech.' + k + '.Use' | translate }}</p>
+        </li>
+      }
+    </ol>
+    <div class="project">
+      <h3>{{ 'Tech.Project.Label' | translate }}</h3>
+      <div>
+        <p class="tools">{{ 'Tech.Project.Tools' | translate }}</p>
+        <p class="use mono">{{ 'Tech.Project.Use' | translate }}</p>
+      </div>
+    </div>
+  }
+  <div class="foot">
+    <p><a routerLink="/" fragment="projekte">{{ 'Tech.Code' | translate }}</a></p>
+    <p class="mono site">{{ 'Tech.Site' | translate }}</p>
+  </div>
+</section>

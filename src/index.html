@@ -8,6 +8,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F4F4F1">
   <link rel="icon" type="image/x-icon" href="favicon.png">
+  <!-- Before first paint: the letter portal starts closed only where hero.component.ts will open it (same query there). -->
+  <script>if (matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('portal-live');</script>
 </head>
 <body>
   <app-root></app-root>

@@ -6,10 +6,11 @@ import { HeroComponent } from './hero/hero.component';
 import { ProjekteComponent } from './projekte/projekte.component';
 import { WerdegangComponent } from './werdegang/werdegang.component';
 import { ContactComponent } from './contact/contact.component';
+import { TechnikComponent } from './technik/technik.component';
 
 @Component({
   selector: 'app-main-content',
-  imports: [HeroComponent, WerdegangComponent, ProjekteComponent, ContactComponent],
+  imports: [HeroComponent, WerdegangComponent, TechnikComponent, ProjekteComponent, ContactComponent],
   standalone: true,
   templateUrl: './main-content.component.html',
   styleUrl: './main-content.component.scss'

@@ -23,11 +23,3 @@
   <a class="cv" href="assets/cv/Dogan_Celik_Lebenslauf.pdf" download>{{ 'Hero.Cv' | translate }}</a>
 </section>
 
-<section id="faehigkeiten" class="block wrap" aria-labelledby="faehigkeiten-titel">
-  <h2 id="faehigkeiten-titel">{{ 'Career.Skills.Title' | translate }}</h2>
-  <dl class="skills">
-    @for (s of skills; track s) {
-      <div class="skill"><dt>{{ 'Career.Skills.' + s + '.Label' | translate }}</dt><dd>{{ 'Career.Skills.' + s + '.Value' | translate }}</dd></div>
-    }
-  </dl>
-</section>

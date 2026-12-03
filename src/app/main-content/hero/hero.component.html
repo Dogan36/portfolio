@@ -1,39 +1,41 @@
-<section class="hero wrap" aria-labelledby="hero-titel">
-  <div class="copy">
-    <h1 id="hero-titel">
-      <span class="name">Doğan Çelik</span>
-      <span class="role">{{ 'Hero.Role' | translate }}</span>
-    </h1>
-    <p class="text">{{ 'Hero.Text' | translate }}</p>
-    <p class="avail"><span class="dot" aria-hidden="true"></span>{{ 'Hero.Available' | translate }}</p>
-    <div class="act">
-      <a class="btn" routerLink="/" fragment="kontakt">{{ 'Hero.Cta' | translate }}</a>
-      <a class="q" href="assets/cv/Dogan_Celik_Lebenslauf.pdf" download>{{ 'Hero.Cv' | translate }}</a>
-    </div>
-  </div>
-  <img class="portrait" src="assets/img/aboutMe/foto.png" width="422" height="591" fetchpriority="high"
-       [alt]="'Career.PortraitAlt' | translate">
-</section>
-
-<!-- Letter portal: the portrait shows through the name; from 900 px with a fine pointer the letters open on scroll (hero.component.ts).
-     Without JavaScript, on touch and with reduced motion this stays a still figure with the sentence below it. -->
-<div class="portal">
+<!-- Hero = letter portal. Default (no JavaScript, reduced motion, wide screens): the open state, name as text on blue with
+     the portrait on the right. Narrow or touch screens: the portrait shows through the outlined name, the profile follows on
+     blue. From 900 px with a fine pointer hero.component.ts starts on the figure and opens it on scroll. -->
+<section class="hero" aria-labelledby="hero-titel">
   <div class="stage">
-    <div class="scene" aria-hidden="true">
-      <img class="figure" src="assets/img/aboutMe/foto-portal.webp" width="844" height="1182" alt="" loading="lazy" decoding="async">
-    </div>
-    <p class="claim">{{ 'Hero.Portal' | translate }}</p>
-    <svg class="cover" viewBox="-43 10 1300 830" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-      <mask id="portal-letters" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="7000" height="7000">
-        <rect x="-3000" y="-3000" width="7000" height="7000" fill="#fff" />
+    <div class="figure-box">
+      <div class="scene">
+        <img class="portrait" src="assets/img/aboutMe/foto-portal.webp" width="844" height="1182" fetchpriority="high"
+             decoding="async" [alt]="'Career.PortraitAlt' | translate">
+      </div>
+      <svg class="cover" viewBox="-43 10 1300 830" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+        <mask id="portal-letters" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="7000" height="7000">
+          <rect x="-3000" y="-3000" width="7000" height="7000" fill="#fff" />
         <!-- "Doğan" / "Çelik" as outlines of Instrument Sans 700 (400 units, tracking -0.03em): the zoom goes far past the size
              limit browsers put on text, and the figure looks the same before the web font has loaded. -->
         <g class="glyphs" fill="#000">
           <path d="M57.6 340V292H130.4Q161.6 292 183.4 279.4Q205.2 266.8 216.6 244.8Q228 222.8 228 194.4Q228 166.4 216.8 145.2Q205.6 124 183.8 112Q162 100 130.4 100H58.8V52H130.4Q178.8 52 214.8 69.4Q250.8 86.8 270.6 119Q290.4 151.2 290.4 195.2Q290.4 239.2 270.4 271.8Q250.4 304.4 214.6 322.2Q178.8 340 130.8 340ZM20 340V52H81.6V340ZM411.2 344Q377.6 344 352.2 330.6Q326.8 317.2 312.6 293Q298.4 268.8 298.4 237.2Q298.4 205.6 312.6 182Q326.8 158.4 352.2 145.2Q377.6 132 411.2 132Q445.2 132 470.6 145.2Q496 158.4 510 182Q524 205.6 524 237.2Q524 268.8 509.8 293Q495.6 317.2 470.2 330.6Q444.8 344 411.2 344ZM411.2 296.8Q425.2 296.8 436.6 289.6Q448 282.4 454.8 269Q461.6 255.6 461.6 236.8Q461.6 209.2 447 194.2Q432.4 179.2 411.2 179.2Q390 179.2 375.4 194.4Q360.8 209.6 360.8 236.8Q360.8 255.6 367.6 269Q374.4 282.4 385.8 289.6Q397.2 296.8 411.2 296.8ZM638 426Q595.6 426 569 408Q542.4 390 537.6 359.2H594.4Q597.6 366.8 608.2 370.8Q618.8 374.8 635.2 374.8Q662.4 374.8 674.8 364.4Q687.2 354 687.2 332V287.6L690.4 288.4Q686.4 310.8 667.2 323.8Q648 336.8 619.6 336.8Q592.4 336.8 572.2 324.2Q552 311.6 540.8 288.8Q529.6 266 529.6 235.2Q529.6 204 541.2 180.8Q552.8 157.6 573.8 144.8Q594.8 132 622.8 132Q651.6 132 669.8 145.6Q688 159.2 691.2 182.8L688.4 183.2V136H747.2V331.2Q747.2 375.2 718 400.6Q688.8 426 638 426ZM640.4 290.8Q661.6 290.8 674.8 276.2Q688 261.6 688 234.4Q688 207.2 674.6 192.6Q661.2 178 639.6 178Q618.8 178 605.4 192.8Q592 207.6 592 234.8Q592 262 605.4 276.4Q618.8 290.8 640.4 290.8ZM639.6 110.4Q619.2 110.4 603.6 101.8Q588 93.2 579 78Q570 62.8 570 44H610Q610 55.6 618 62.2Q626 68.8 639.6 68.8Q653.7 68.8 661.4 62.2Q669.2 55.6 669.2 44H709.2Q709.2 62.8 700.2 77.8Q691.2 92.8 675.6 101.6Q660 110.4 639.6 110.4ZM911.6 340Q909.2 331.2 908.2 321.2Q907.2 311.2 907.2 298H905.6V201.6Q905.6 189.2 897.4 182.2Q889.2 175.2 873.2 175.2Q858 175.2 849 180.4Q840 185.6 837.2 195.6H780Q784 168 808.4 150Q832.8 132 875.2 132Q919.2 132 942.4 151.6Q965.6 171.2 965.6 208V298Q965.6 308 967 318.2Q968.4 328.4 971.6 340ZM840.4 344Q810 344 792 328.6Q774 313.2 774 287.6Q774 259.2 795.4 241.8Q816.8 224.4 855.2 219.2L914.8 210.8V245.6L865.2 253.2Q849.2 255.6 841.6 262Q834 268.4 834 279.6Q834 289.6 841.2 294.8Q848.4 300 860.4 300Q879.2 300 892.4 289.8Q905.6 279.6 905.6 266L911.2 298Q902.4 320.8 884.4 332.4Q866.4 344 840.4 344ZM999.6 340V136H1058.4V184H1059.6V340ZM1141.6 340V213.6Q1141.6 196.8 1133 188.4Q1124.4 180 1108 180Q1094 180 1083 186.4Q1072 192.8 1065.8 204Q1059.6 215.2 1059.6 230.4L1054.4 181.2Q1064.4 158.8 1083.8 145.4Q1103.2 132 1131.6 132Q1165.6 132 1183.6 151Q1201.6 170 1201.6 202V340Z" />
           <path d="M156.4 724Q125.2 724 98.8 713Q72.4 702 53 682Q33.6 662 22.8 634.6Q12 607.2 12 574.8Q12 542.4 22.6 515.6Q33.2 488.8 52.6 469Q72 449.2 98.4 438.6Q124.8 428 156.4 428Q192 428 220.6 441.8Q249.2 455.6 267.4 480.6Q285.6 505.6 289.6 539.2H229.6Q224.4 508.4 204.4 492.6Q184.4 476.8 156.8 476.8Q132.4 476.8 113.8 488.4Q95.2 500 84.8 521.8Q74.4 543.6 74.4 574.4Q74.4 605.6 85 628.2Q95.6 650.8 114.4 663Q133.2 675.2 157.6 675.2Q183.6 675.2 203.6 659.6Q223.6 644 229.6 613.2H290.4Q285.2 646.8 266.8 671.8Q248.4 696.8 220 710.4Q191.6 724 156.4 724ZM151.6 806Q126.8 806 112.2 795.8Q97.6 785.6 96.8 767.6H136Q136.8 772.8 140.6 775.6Q144.4 778.4 150.8 778.4Q155.2 778.4 158.8 776.2Q162.4 774 162.4 770Q162.4 764.4 155.2 761.4Q148 758.4 128 757.2L138.8 715.2H172L167.6 732.4Q184.8 736.4 193.8 745.8Q202.8 755.2 202.8 769.6Q202.8 784.8 189.6 795.4Q176.4 806 151.6 806ZM408 724Q374 724 348.8 710.6Q323.6 697.2 309.8 673.2Q296 649.2 296 618Q296 586.4 309.8 562.6Q323.6 538.8 348.4 525.4Q373.2 512 406 512Q437.6 512 460.8 524.8Q484 537.6 496.8 560.4Q509.6 583.2 509.6 614Q509.6 620.4 509.2 625.8Q508.8 631.2 508 636H331.2V596.4H459.6L449.2 603.6Q449.2 578.8 437.4 567Q425.6 555.2 405.2 555.2Q381.6 555.2 368.6 571.2Q355.6 587.2 355.6 619.2Q355.6 650.4 368.6 665.6Q381.6 680.8 407.6 680.8Q422 680.8 432.4 676Q442.8 671.2 448 660.4H504.4Q494.4 690 470.2 707Q446 724 408 724ZM529.6 720V432H589.6V720ZM625.6 720V516H685.6V720ZM623.6 488.8V424H687.6V488.8ZM721.6 720V432H781.6V720ZM852.4 720 767.6 614 850.4 516H919.6L822.4 623.2L825.2 604.4L923.6 720Z" />
         </g>
-      </mask>
-      <rect class="paper" x="-3000" y="-3000" width="7000" height="7000" mask="url(#portal-letters)" />
-    </svg>
+        </mask>
+        <rect class="paper" x="-3000" y="-3000" width="7000" height="7000" mask="url(#portal-letters)" />
+      </svg>
+      <p class="caption" aria-hidden="true">
+        <span>{{ 'Hero.Role' | translate }}</span>
+        <span class="avail"><span class="dot"></span>{{ 'Hero.Available' | translate }}</span>
+      </p>
+    </div>
+    <div class="panel">
+      <h1 id="hero-titel">
+        <span class="name">Doğan Çelik</span>
+        <span class="role">{{ 'Hero.Role' | translate }}</span>
+      </h1>
+      <p class="text">{{ 'Hero.Text' | translate }}</p>
+      <p class="avail"><span class="dot" aria-hidden="true"></span>{{ 'Hero.Available' | translate }}</p>
+      <div class="act">
+        <a class="btn" routerLink="/" fragment="kontakt">{{ 'Hero.Cta' | translate }}</a>
+        <a class="q" href="assets/cv/Dogan_Celik_Lebenslauf.pdf" download>{{ 'Hero.Cv' | translate }}</a>
+      </div>
+    </div>
   </div>
-</div>
+</section>

@@ -1,45 +1,30 @@
-<section id="technik" class="technik wrap" [class.b]="variant() === 'b'" aria-labelledby="technik-titel">
-  @if (variant() === 'a') {
+<section id="technik" class="technik" aria-labelledby="technik-titel">
+  <div class="wrap">
     <header class="head">
-      <h2 id="technik-titel">{{ 'Tech.A.Title' | translate }}</h2>
-      <p>{{ 'Tech.A.Intro' | translate }}</p>
+      <h2 id="technik-titel">{{ 'Tech.Title' | translate }}</h2>
+      <div>
+        <p>{{ 'Tech.Intro' | translate }}</p>
+        <p class="legend"><span class="job">{{ 'Tech.LegendJob' | translate }}</span><span class="rest">{{ 'Tech.LegendRest' | translate }}</span></p>
+      </div>
     </header>
     <dl class="rows">
-      @for (k of areas; track k) {
+      @for (a of areas; track a.key; let i = $index) {
         <div class="row">
-          <dt>{{ 'Tech.' + k + '.Label' | translate }}</dt>
+          <dt><span class="num mono" aria-hidden="true">0{{ i + 1 }}</span>{{ 'Tech.' + a.key + '.Label' | translate }}</dt>
           <dd>
-            <p class="tools">{{ 'Tech.' + k + '.Tools' | translate }}</p>
-            <p class="use mono">{{ 'Tech.' + k + '.Use' | translate }}</p>
+            <ul class="tools">
+              @for (t of a.tools; track t.name) {
+                <li [class.job]="t.job">{{ t.key ? (t.key | translate) : t.name }}@if (t.job) {<span class="visually-hidden"> {{ 'Tech.JobHint' | translate }}</span>}</li>
+              }
+            </ul>
+            <p class="use mono">{{ 'Tech.' + a.key + '.Use' | translate }}</p>
           </dd>
         </div>
       }
     </dl>
-  } @else {
-    <header class="head">
-      <h2 id="technik-titel">{{ 'Tech.B.Title' | translate }}</h2>
-      <p>{{ 'Tech.B.Intro' | translate }}</p>
-    </header>
-    <ol class="layers">
-      @for (k of layers; track k; let i = $index) {
-        <li class="layer">
-          <span class="num mono" aria-hidden="true">0{{ i + 1 }}</span>
-          <h3>{{ 'Tech.' + k + '.Label' | translate }}</h3>
-          <p class="tools">{{ 'Tech.' + k + '.Tools' | translate }}</p>
-          <p class="use mono">{{ 'Tech.' + k + '.Use' | translate }}</p>
-        </li>
-      }
-    </ol>
-    <div class="project">
-      <h3>{{ 'Tech.Project.Label' | translate }}</h3>
-      <div>
-        <p class="tools">{{ 'Tech.Project.Tools' | translate }}</p>
-        <p class="use mono">{{ 'Tech.Project.Use' | translate }}</p>
-      </div>
+    <div class="foot">
+      <p><a routerLink="/" fragment="projekte">{{ 'Tech.Code' | translate }}</a></p>
+      <p class="mono site">{{ 'Tech.Site' | translate }}</p>
     </div>
-  }
-  <div class="foot">
-    <p><a routerLink="/" fragment="projekte">{{ 'Tech.Code' | translate }}</a></p>
-    <p class="mono site">{{ 'Tech.Site' | translate }}</p>
   </div>
 </section>

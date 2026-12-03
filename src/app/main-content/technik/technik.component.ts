@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgxTranslateModule } from '../../translate/translate.module';
 
-// job: used on the job at Minnt (CV v6; Jira, Confluence and Figma per Doğan, 03.12.2026). Everything else comes from
+// job: used on the job at Minnt (CV v6; Jira, Confluence, Figma and TypeScript per Doğan, 03.12.2026). Everything else comes from
 // training and the training projects. key: translation key for German words; otherwise the name is the same in both languages.
 interface Tool { name: string; key?: string; job?: boolean }
 
@@ -16,7 +16,7 @@ interface Tool { name: string; key?: string; job?: boolean }
 export class TechnikComponent {
   areas: { key: string; tools: Tool[] }[] = [
     { key: 'Frontend', tools: [
-      { name: 'Angular', job: true }, { name: 'TypeScript' }, { name: 'JavaScript' }, { name: 'HTML' }, { name: 'SCSS' },
+      { name: 'Angular', job: true }, { name: 'TypeScript', job: true }, { name: 'JavaScript' }, { name: 'HTML' }, { name: 'SCSS' },
       { name: 'React' }, { name: 'Vue' }, { name: 'Bootstrap' }, { name: 'Material Design' }] },
     { key: 'Backend', tools: [
       { name: 'REST-APIs', key: 'Tool.Rest', job: true }, { name: 'Python' }, { name: 'Django' }, { name: 'Django REST Framework' }] },

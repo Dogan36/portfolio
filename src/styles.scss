@@ -17,6 +17,8 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* The metric-matched fallback 'Instrument Sans Fallback' is defined in index.html (see there why). */
+
 @font-face {
   font-family: 'Commit Mono';
   src: url('./assets/fonts/commit-mono-latin-400-normal.woff2') format('woff2');
@@ -35,7 +37,7 @@
   --accent-hover: #2C47D9;
   --on-accent: #FFFFFF;
 
-  --font-text: 'Instrument Sans', system-ui, sans-serif;
+  --font-text: 'Instrument Sans', 'Instrument Sans Fallback', system-ui, sans-serif;
   --font-display: var(--font-text);
   --font-mono: 'Commit Mono', ui-monospace, monospace;
 

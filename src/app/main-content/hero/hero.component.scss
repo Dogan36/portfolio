@@ -55,8 +55,14 @@ h1 { display: grid; gap: 14px; }
 // Live: the first screen is the figure on paper; the open state arrives at the end of the pinned scroll.
 :host-context(.portal-live) {
   .hero { padding-top: 0; }
-  .stage { height: 100vh; min-height: 0; }
-  .cover { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage { height: 100vh; min-height: 0; container-type: inline-size; }
+  // Room for the header above (80 units) and the caption below (100 units) around the 830 units of letters, as a share of
+  // the 100vh stage: the letters have their final size from the first paint, before hero.component.ts has loaded.
+  // overflow: visible lets the paper reach into that padding; the stage clips it.
+  .cover {
+    display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+    padding: calc(100vh * 80 / 1010) 0 calc(100vh * 100 / 1010); overflow: visible;
+  }
   .paper { fill: var(--paper); }
   .caption {
     display: flex; justify-content: space-between; gap: 24px; position: absolute; inset: auto var(--gutter) 28px;
@@ -64,6 +70,8 @@ h1 { display: grid; gap: 14px; }
   }
   .caption .dot { background: #1E8E4F; }
   .caption .avail { margin: 0; font-size: 17px; }
-  .portrait { will-change: transform; }
+  // Start of the scroll timeline in hero.component.ts (centred, 1.85x) already in CSS, so nothing moves when it takes over:
+  // the portrait centre sits at 94% of the stage minus half its width, the stage centre at 50%.
+  .portrait { will-change: transform; transform: translateX(calc(50% - 44cqw)) scale(1.85); }
   .panel > * { visibility: hidden; }
 }

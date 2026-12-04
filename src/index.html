@@ -8,6 +8,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F4F4F1">
   <link rel="icon" type="image/x-icon" href="favicon.png">
+  <!-- Fallback until Instrument Sans has loaded (styles.scss: --font-text): Arial, or its metric twins Liberation Sans and
+       Arimo, scaled to the same width and line box so the text does not reflow on the swap. size-adjust = mean width ratio
+       Instrument Sans / Arial over the site copy (de + en), per weight and per width (88% = headings); regular at 100%
+       raised from the measured 102% to 103.5% so the hero paragraph keeps its line breaks at 390 and 1440 px; ascent/descent =
+       Instrument Sans 0.97 / 0.25 em divided by size-adjust. Here and not in styles.scss: the build inlines only @font-face
+       rules with a url() into the prerendered page, so these would arrive after the first paint. Browsers without the
+       overrides ignore them. -->
+  <style>
+    @font-face { font-family: 'Instrument Sans Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'); font-weight: 400 500; font-stretch: 100%;
+      size-adjust: 103.5%; ascent-override: 93.72%; descent-override: 24.15%; line-gap-override: 0%; }
+    @font-face { font-family: 'Instrument Sans Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'); font-weight: 400 500; font-stretch: 88%;
+      size-adjust: 88.5%; ascent-override: 109.60%; descent-override: 28.25%; line-gap-override: 0%; }
+    @font-face { font-family: 'Instrument Sans Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'); font-weight: 600 700; font-stretch: 100%;
+      size-adjust: 97.5%; ascent-override: 99.49%; descent-override: 25.64%; line-gap-override: 0%; }
+    @font-face { font-family: 'Instrument Sans Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'); font-weight: 600 700; font-stretch: 88%;
+      size-adjust: 85.5%; ascent-override: 113.45%; descent-override: 29.24%; line-gap-override: 0%; }
+  </style>
   <!-- Before first paint: the letter portal starts closed only where hero.component.ts will open it (same query there). -->
   <script>if (matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('portal-live');</script>
 </head>

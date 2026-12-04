@@ -35,8 +35,8 @@ export class HeroComponent {
           const media = gsap.matchMedia();
           media.add(LIVE, () => {
             html.classList.add(LIVE_CLASS);
-            const undo = portal(host, gsap);
-            return () => { undo(); html.classList.remove(LIVE_CLASS); };
+            portal(host, gsap);
+            return () => html.classList.remove(LIVE_CLASS);
           });
           const observer = new ResizeObserver(() => ScrollTrigger.refresh());
           observer.observe(host);
@@ -53,24 +53,20 @@ export class HeroComponent {
 
 // The "l" of "Çelik" in the units of the letter outlines (hero.component.html): a plain upright bar, the door of the portal.
 const STEM = { x: 559.6, y: 576, halfWidth: 30, halfHeight: 144 };
-// While live, the figure leaves room for the header above and the caption below.
-const LIVE_VIEW = '-43 -70 1300 1010';
-
 // The letters scale up around that bar until it fills the viewport; behind it the open state is waiting.
+// The figure's start (size, room for header and caption, portrait position) is set in hero.component.scss before first paint.
 function portal(host: HTMLElement, gsap: typeof import('gsap').gsap) {
   const stage = host.querySelector<HTMLElement>('.stage')!;
   const cover = host.querySelector<SVGSVGElement>('.cover')!;
   const glyphs = cover.querySelector<SVGGElement>('.glyphs')!;
   const portrait = host.querySelector<HTMLElement>('.portrait')!;
-  const view = cover.getAttribute('viewBox')!;
-  cover.setAttribute('viewBox', LIVE_VIEW);
 
   const scale = () => {
     const box = cover.getBoundingClientRect();
-    const v = cover.viewBox.baseVal;
-    const unit = Math.min(box.width / v.width, box.height / v.height);
-    const x = box.left + (box.width - v.width * unit) / 2 + (STEM.x - v.x) * unit;
-    const y = box.top + (box.height - v.height * unit) / 2 + (STEM.y - v.y) * unit;
+    const m = cover.getScreenCTM()!; // letter units to screen pixels, padding included
+    const unit = m.a;
+    const x = m.e + STEM.x * unit;
+    const y = m.f + STEM.y * unit;
     const reachX = Math.max(x - box.left, box.right - x);
     const reachY = Math.max(y - box.top, box.bottom - y);
     return 1.08 * Math.max(reachX / (STEM.halfWidth * unit), reachY / (STEM.halfHeight * unit));
@@ -90,6 +86,4 @@ function portal(host: HTMLElement, gsap: typeof import('gsap').gsap) {
     .fromTo(host.querySelectorAll('.panel > *'), { autoAlpha: 0, y: 24 },
       { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.1, stagger: 0.025 }, 0.8)
     .to({}, { duration: 0.08 }); // the open state rests for a moment before the page moves on
-
-  return () => cover.setAttribute('viewBox', view);
 }

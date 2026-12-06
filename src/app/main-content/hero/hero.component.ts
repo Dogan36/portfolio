@@ -149,10 +149,11 @@ function flow(host: HTMLElement, gsap: typeof import('gsap').gsap) {
     .to(caption, { autoAlpha: 0, duration: 0.08 }, 0)
     .fromTo(glyphs, { scale: 1, svgOrigin: `${STEM.x} ${STEM.y}` },
       { scale: () => doorScale(cover), ease: 'power2.in', duration: 0.55 }, 0)
-    // The portrait drifts down inside the figure while the figure scrolls up. So the face stays in the strip above the
-    // panel as the profile rises: at the end eyes and mouth fill that strip, not the neck and shirt.
+    // The portrait shrinks to the width of the screen while it opens (200cqw tall x 0.7 = the photo's full width) and
+    // drifts down inside the figure while the figure scrolls up. So the face stays in the strip above the panel as the
+    // profile rises: at the end eyes and mouth fill that strip, not the neck and shirt.
     .fromTo(portrait, { scale: 1, y: 0 },
-      { scale: 1.06, y: () => Math.round(window.innerHeight * 0.32), ease: 'power1.inOut', duration: 1 }, 0)
+      { scale: 0.7, y: () => Math.round(window.innerHeight * 0.39), ease: 'power1.inOut', duration: 1 }, 0)
     .to(cover, { autoAlpha: 0, duration: 0.1 }, 0.5)
     .fromTo(host.querySelectorAll('.panel > *'), { autoAlpha: 0, y: 24 },
       { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.14, stagger: 0.03 }, 0.52)

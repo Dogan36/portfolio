@@ -25,8 +25,15 @@
     @font-face { font-family: 'Instrument Sans Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'); font-weight: 600 700; font-stretch: 88%;
       size-adjust: 85.5%; ascent-override: 113.45%; descent-override: 29.24%; line-gap-override: 0%; }
   </style>
-  <!-- Before first paint: the letter portal starts closed only where hero.component.ts will open it (same query there). -->
-  <script>if (matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('portal-live');</script>
+  <!-- Before first paint: the letter portal starts closed only where hero.component.ts will open it (same queries there):
+       pinned on wide screens with a fine pointer, as a short unpinned sequence on phones and tablets, never with reduced motion. -->
+  <script>
+    if (matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.classList.add('portal-live');
+    } else if (matchMedia('(prefers-reduced-motion: no-preference) and ((max-width: 899px) or (hover: none) or (pointer: coarse))').matches) {
+      document.documentElement.classList.add('portal-flow');
+    }
+  </script>
 </head>
 <body>
   <app-root></app-root>

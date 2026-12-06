@@ -1,7 +1,8 @@
-// Hero = letter portal. Three states, one markup:
+// Hero = letter portal. Four states, one markup:
 //  open (default; no JavaScript, reduced motion, wide screens): name as text on blue, portrait on the right;
 //  figure (narrow or touch screens): the portrait shows through the outlined name, the profile follows on blue;
-//  live (html.portal-live, set in index.html and driven by hero.component.ts): starts as the figure, opens on scroll.
+//  live (html.portal-live, set in index.html and driven by hero.component.ts): starts as the figure, opens on scroll;
+//  flow (html.portal-flow, same places): the figure fills the phone screen and opens on scroll without pinning.
 :host { display: block; --head: 92px; }
 
 .hero { padding-top: var(--head); }
@@ -74,4 +75,32 @@ h1 { display: grid; gap: 14px; }
   // the portrait centre sits at 94% of the stage minus half its width, the stage centre at 50%.
   .portrait { will-change: transform; transform: translateX(calc(50% - 44cqw)) scale(1.85); }
   .panel > * { visibility: hidden; }
+}
+
+// Flow: the same portal on phones and tablets, without pinning. The figure fills the first screen; on scroll the letters
+// open on the door and the profile follows underneath (hero.component.ts). The class comes from index.html before the
+// first paint, so nothing jumps when the script takes over.
+:host-context(.portal-flow) {
+  .hero { padding-top: 0; }
+  .figure-box { aspect-ratio: auto; height: 100vh; height: 100svh; container-type: inline-size; }
+  .caption {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+    position: absolute; inset: auto var(--gutter) 30px;
+    color: var(--ink); font-size: var(--step--1); font-weight: 500; line-height: 1.35;
+  }
+  .caption .avail { margin: 0; font-size: inherit; }
+  .caption .dot { background: #1E8E4F; }
+  // Tight crop for the closed state: the face fills the name band the figure centres (58.7% of the width tall), eyes in
+  // "Doğan", mouth in "Çelik". 200% of the width keeps the framing at every phone size, because the band scales with the
+  // width whenever the figure is taller than 0.638 of it.
+  .portrait {
+    left: 50%; right: auto; top: calc(50% - 81.2cqw); bottom: auto;
+    width: auto; height: 200cqw; translate: -50% 0; animation: none; will-change: transform;
+  }
+  .panel > * { visibility: hidden; }
+}
+
+// Landscape phones: there the letters meet the smaller side, so the band follows the height. Same framing, in svh.
+@media (orientation: landscape) and (max-height: 600px) {
+  :host-context(.portal-flow) .portrait { height: 300svh; top: calc(50% - 122.7svh); }
 }

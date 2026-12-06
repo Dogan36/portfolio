@@ -3,9 +3,16 @@ import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { NgxTranslateModule } from '../../translate/translate.module';
 
-// Pinning only where it is comfortable: wide viewport, mouse or trackpad, motion allowed. Same query as the script in index.html.
+// Two ways to open the letter portal, both starting from the state the CSS has already painted: index.html sets the
+// class before the first paint with the same queries, so nothing jumps when the script takes over.
+//  live: wide viewport, mouse or trackpad, motion allowed. Pinned, opens over 130% of the viewport height.
+//  flow: phones and tablets with motion allowed. No pin, opens over 65% of the viewport height.
+// Neither runs with reduced motion; that state is the finished one and GSAP is never downloaded.
 const LIVE = '(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+const FLOW = '(prefers-reduced-motion: no-preference) and ((max-width: 899px) or (hover: none) or (pointer: coarse))';
+const MOTION = '(prefers-reduced-motion: no-preference)';
 const LIVE_CLASS = 'portal-live';
+const FLOW_CLASS = 'portal-flow';
 
 @Component({
   selector: 'app-hero',
@@ -22,55 +29,86 @@ export class HeroComponent {
     const destroyRef = inject(DestroyRef);
 
     afterNextRender(() => {
-      const query = window.matchMedia(LIVE);
-      let revert = () => {};
+      const motion = window.matchMedia(MOTION);
+      let media: { revert: () => void } | null = null;
+      let observer: ResizeObserver | null = null;
+      let loading = false;
       let destroyed = false;
+
+      const stop = () => {
+        observer?.disconnect();
+        observer = null;
+        media?.revert();
+        media = null;
+        html.classList.remove(LIVE_CLASS, FLOW_CLASS);
+      };
       const start = async () => {
-        query.removeEventListener('change', start);
+        if (loading || media) return;
+        loading = true;
         try {
           // Loaded on demand, so phones and reduced-motion visitors never download GSAP.
           const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
-          if (destroyed) return;
+          if (destroyed || !motion.matches) return;
           gsap.registerPlugin(ScrollTrigger);
-          const media = gsap.matchMedia();
-          media.add(LIVE, () => {
+          const match = gsap.matchMedia();
+          match.add(LIVE, () => {
             html.classList.add(LIVE_CLASS);
             portal(host, gsap);
             return () => html.classList.remove(LIVE_CLASS);
           });
-          const observer = new ResizeObserver(() => ScrollTrigger.refresh());
+          match.add(FLOW, () => {
+            html.classList.add(FLOW_CLASS);
+            flow(host, gsap);
+            return () => html.classList.remove(FLOW_CLASS);
+          });
+          observer = new ResizeObserver(() => ScrollTrigger.refresh());
           observer.observe(host);
-          revert = () => { observer.disconnect(); media.revert(); };
+          media = match;
         } catch {
-          html.classList.remove(LIVE_CLASS); // never leave the profile hidden
+          html.classList.remove(LIVE_CLASS, FLOW_CLASS); // never leave the profile hidden
+        } finally {
+          loading = false;
         }
       };
-      zone.runOutsideAngular(() => query.matches ? start() : query.addEventListener('change', start));
-      destroyRef.onDestroy(() => { destroyed = true; query.removeEventListener('change', start); revert(); html.classList.remove(LIVE_CLASS); });
+      const onMotion = () => (motion.matches ? start() : stop());
+
+      zone.runOutsideAngular(() => {
+        if (motion.matches) start();
+        motion.addEventListener('change', onMotion);
+      });
+      destroyRef.onDestroy(() => {
+        destroyed = true;
+        motion.removeEventListener('change', onMotion);
+        stop();
+      });
     });
   }
 }
 
 // The "l" of "Çelik" in the units of the letter outlines (hero.component.html): a plain upright bar, the door of the portal.
 const STEM = { x: 559.6, y: 576, halfWidth: 30, halfHeight: 144 };
-// The letters scale up around that bar until it fills the viewport; behind it the open state is waiting.
-// The figure's start (size, room for header and caption, portrait position) is set in hero.component.scss before first paint.
+// The letters scale up around that bar until it fills the cover, whichever way the cover is wider: behind it the open
+// state is waiting. Used by both scroll sequences, so they open the same door.
+function doorScale(cover: SVGSVGElement) {
+  const box = cover.getBoundingClientRect();
+  const m = cover.getScreenCTM()!; // letter units to screen pixels, padding included
+  const unit = m.a;
+  const x = m.e + STEM.x * unit;
+  const y = m.f + STEM.y * unit;
+  const reachX = Math.max(x - box.left, box.right - x);
+  const reachY = Math.max(y - box.top, box.bottom - y);
+  return 1.08 * Math.max(reachX / (STEM.halfWidth * unit), reachY / (STEM.halfHeight * unit));
+}
+
+// Wide screens: the figure's start (size, room for header and caption, portrait position) is set in hero.component.scss
+// before first paint; the whole sequence runs inside a pinned stage.
 function portal(host: HTMLElement, gsap: typeof import('gsap').gsap) {
   const stage = host.querySelector<HTMLElement>('.stage')!;
   const cover = host.querySelector<SVGSVGElement>('.cover')!;
   const glyphs = cover.querySelector<SVGGElement>('.glyphs')!;
   const portrait = host.querySelector<HTMLElement>('.portrait')!;
 
-  const scale = () => {
-    const box = cover.getBoundingClientRect();
-    const m = cover.getScreenCTM()!; // letter units to screen pixels, padding included
-    const unit = m.a;
-    const x = m.e + STEM.x * unit;
-    const y = m.f + STEM.y * unit;
-    const reachX = Math.max(x - box.left, box.right - x);
-    const reachY = Math.max(y - box.top, box.bottom - y);
-    return 1.08 * Math.max(reachX / (STEM.halfWidth * unit), reachY / (STEM.halfHeight * unit));
-  };
+  const scale = () => doorScale(cover);
   // The portrait starts large and centred behind the letters and settles into its place on the right.
   const offset = () => stage.clientWidth / 2 - (portrait.offsetLeft + portrait.offsetWidth / 2);
 
@@ -86,4 +124,37 @@ function portal(host: HTMLElement, gsap: typeof import('gsap').gsap) {
     .fromTo(host.querySelectorAll('.panel > *'), { autoAlpha: 0, y: 24 },
       { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.1, stagger: 0.025 }, 0.8)
     .to({}, { duration: 0.08 }); // the open state rests for a moment before the page moves on
+}
+
+// Phones and tablets: no pin and no fixed section. The figure fills the first screen, the letters open on the door over
+// the first 65% of a screen height, the profile follows on blue and the panel comes up from below.
+function flow(host: HTMLElement, gsap: typeof import('gsap').gsap) {
+  const figure = host.querySelector<HTMLElement>('.figure-box')!;
+  const cover = host.querySelector<SVGSVGElement>('.cover')!;
+  const glyphs = cover.querySelector<SVGGElement>('.glyphs')!;
+  const portrait = host.querySelector<HTMLElement>('.portrait')!;
+  const caption = host.querySelector<HTMLElement>('.caption')!;
+
+  const timeline = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: figure,
+      start: 'top top',
+      end: () => `+=${Math.round(window.innerHeight * 0.65)}`,
+      scrub: 0.4,
+      invalidateOnRefresh: true,
+    },
+  });
+  timeline
+    .to(caption, { autoAlpha: 0, duration: 0.08 }, 0)
+    .fromTo(glyphs, { scale: 1, svgOrigin: `${STEM.x} ${STEM.y}` },
+      { scale: () => doorScale(cover), ease: 'power2.in', duration: 0.55 }, 0)
+    // The portrait drifts down inside the figure while the figure scrolls up. So the face stays in the strip above the
+    // panel as the profile rises: at the end eyes and mouth fill that strip, not the neck and shirt.
+    .fromTo(portrait, { scale: 1, y: 0 },
+      { scale: 1.06, y: () => Math.round(window.innerHeight * 0.32), ease: 'power1.inOut', duration: 1 }, 0)
+    .to(cover, { autoAlpha: 0, duration: 0.1 }, 0.5)
+    .fromTo(host.querySelectorAll('.panel > *'), { autoAlpha: 0, y: 24 },
+      { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.14, stagger: 0.03 }, 0.52)
+    .set({}, {}, 1); // the open state holds until the trigger ends
 }

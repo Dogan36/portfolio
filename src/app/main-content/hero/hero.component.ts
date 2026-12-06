@@ -64,7 +64,11 @@ export class HeroComponent {
           observer = new ResizeObserver(() => ScrollTrigger.refresh());
           observer.observe(host);
           media = match;
+          clearReloadFlag();
         } catch {
+          // The lazy GSAP chunks can fail once on a flaky connection (VPN, mobile network); the page then stayed in the
+          // static fallback until the visitor reloaded by hand. Reload once on our own; if that fails as well, give up.
+          if (!reloadedOnce()) return;
           html.classList.remove(LIVE_CLASS, FLOW_CLASS); // never leave the profile hidden
         } finally {
           loading = false;
@@ -83,6 +87,23 @@ export class HeroComponent {
       });
     });
   }
+}
+
+// One automatic reload per tab session after a failed GSAP download. Returns true when a reload was already used (or
+// sessionStorage is unavailable), so the caller falls back instead of looping.
+const RELOAD_KEY = 'hero-gsap-reload';
+function reloadedOnce(): boolean {
+  try {
+    if (sessionStorage.getItem(RELOAD_KEY)) return true;
+    sessionStorage.setItem(RELOAD_KEY, '1');
+    location.reload();
+    return false;
+  } catch {
+    return true;
+  }
+}
+function clearReloadFlag() {
+  try { sessionStorage.removeItem(RELOAD_KEY); } catch { /* storage unavailable: nothing to clear */ }
 }
 
 // The "l" of "Çelik" in the units of the letter outlines (hero.component.html): a plain upright bar, the door of the portal.

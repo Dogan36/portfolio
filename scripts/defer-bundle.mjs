@@ -22,15 +22,16 @@ function pages(dir) {
   });
 }
 
-const TAGS = /<script src="(polyfills-[^"]+\.js)" type="module"><\/script><script src="(main-[^"]+\.js)" type="module"><\/script>/;
+// Without zone.js there is no polyfills file; with one, it has to run before main.
+const TAGS = /(?:<script src="(polyfills-[^"]+\.js)" type="module"><\/script>)?<script src="(main-[^"]+\.js)" type="module"><\/script>/;
 
 const PRELOADS = /<link rel="modulepreload" href="(chunk-[^"]+\.js)">/g;
 
 // Preload hints are set here instead of in <head>: the same parallel fetch as before, but only once the page has loaded.
 function loader(polyfills, main, chunks) {
-  const files = JSON.stringify([polyfills, main, ...chunks]);
+  const files = JSON.stringify([polyfills, main, ...chunks].filter(Boolean));
   return `<script>addEventListener('load',function(){setTimeout(function(){${files}.forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.href=f;document.head.appendChild(l)});`
-    + `import('./${polyfills}').then(function(){return import('./${main}')})},0)})</script>`;
+    + (polyfills ? `import('./${polyfills}').then(function(){return import('./${main}')})` : `import('./${main}')`) + `},0)})</script>`;
 }
 
 let changed = 0;

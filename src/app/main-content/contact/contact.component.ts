@@ -1,4 +1,4 @@
-import { Component, Renderer2 } from '@angular/core';
+import { Component, Renderer2, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../translate/i18n';
 
@@ -17,9 +17,10 @@ type Field = 'name' | 'email' | 'message' | 'agreement';
 
 export class ContactComponent {
   values = { name: '', email: '', message: '', agreement: false };
-  touched: Record<Field, boolean> = { name: false, email: false, message: false, agreement: false };
-  isVisibile: boolean = false
-  sendFailed = false;
+  // Signals for what changes after an await or a timer: without zone.js nothing else tells Angular to look again.
+  touched = signal<Record<Field, boolean>>({ name: false, email: false, message: false, agreement: false });
+  isVisibile = signal(false);
+  sendFailed = signal(false);
 
   constructor(private renderer: Renderer2) {}
 
@@ -37,7 +38,7 @@ export class ContactComponent {
   }
 
   touch(field: Field) {
-    this.touched[field] = true;
+    this.touched.update((t) => ({ ...t, [field]: true }));
   }
 
   get valid() {
@@ -46,9 +47,9 @@ export class ContactComponent {
 
   async onSubmit(event: Event, form: HTMLFormElement) {
     event.preventDefault();
-    this.touched = { name: true, email: true, message: true, agreement: true };
+    this.touched.set({ name: true, email: true, message: true, agreement: true });
     if (!this.valid) return;
-    this.sendFailed = false;
+    this.sendFailed.set(false);
     try {
       const response = await fetch(this.post.endPoint, {
         method: 'POST',
@@ -57,12 +58,12 @@ export class ContactComponent {
       });
       if (!response.ok) throw new Error(`sendMail.php answered ${response.status}`);
     } catch {
-      this.sendFailed = true;
+      this.sendFailed.set(true);
       return;
     }
     form.reset();
     this.values = { name: '', email: '', message: '', agreement: false };
-    this.touched = { name: false, email: false, message: false, agreement: false };
+    this.touched.set({ name: false, email: false, message: false, agreement: false });
     this.showConfirmation();
   }
 
@@ -102,10 +103,10 @@ export class ContactComponent {
   }
 
   showConfirmation() {
-    this.isVisibile = true;
+    this.isVisibile.set(true);
     this.renderer.setStyle(document.body, 'overflow', 'hidden');
     setTimeout(() => {
-      this.isVisibile = false
+      this.isVisibile.set(false);
       this.renderer.removeStyle(document.body, 'overflow');
     }, 3000);
   }

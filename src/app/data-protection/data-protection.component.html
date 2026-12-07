@@ -1,4 +1,4 @@
-@if (this.languagesService.currentLanguage == 'de'){
+@if (languagesService.currentLanguage() == 'de'){
 <div class=" datacontent content">
     <h1>Datenschutzerklärung</h1>
 
@@ -159,7 +159,7 @@
 
 </div>
 }
-@if (this.languagesService.currentLanguage == 'en'){
+@if (languagesService.currentLanguage() == 'en'){
 <div class="datacontent content">
     <h1>Privacy Policy</h1>
 

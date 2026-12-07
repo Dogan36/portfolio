@@ -1,18 +1,18 @@
 <a class="skip" href="#inhalt" (click)="$event.preventDefault(); skip()">{{ 'Header.Skip' | translate }}</a>
 <header class="bar">
   <a class="name" routerLink="/" [attr.aria-label]="'Header.Home' | translate">Doğan Çelik</a>
-  <nav id="hauptmenue" [class.open]="menuOpen" [attr.aria-label]="'Header.Nav' | translate">
+  <nav id="hauptmenue" [class.open]="menuOpen()" [attr.aria-label]="'Header.Nav' | translate">
     <a routerLink="/" fragment="werdegang" (click)="closeMenu()">{{ 'Header.Background' | translate }}</a>
     <a routerLink="/" fragment="technik" (click)="closeMenu()">{{ 'Header.Skills' | translate }}</a>
     <a routerLink="/" fragment="projekte" (click)="closeMenu()">{{ 'Header.Projects' | translate }}</a>
     <a routerLink="/" fragment="kontakt" (click)="closeMenu()">{{ 'Header.Contact' | translate }}</a>
   </nav>
   <div class="tools">
-    <button #menuButton type="button" class="menu" aria-controls="hauptmenue" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()">
-      {{ (menuOpen ? 'Header.Close' : 'Header.Menu') | translate }}
+    <button #menuButton type="button" class="menu" aria-controls="hauptmenue" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">
+      {{ (menuOpen() ? 'Header.Close' : 'Header.Menu') | translate }}
     </button>
     <button type="button" class="lang" (click)="languagesService.changeSiteLanguage()">
-      <span aria-hidden="true">{{ languagesService.currentLanguage === 'de' ? 'EN' : 'DE' }}</span>
+      <span aria-hidden="true">{{ languagesService.currentLanguage() === 'de' ? 'EN' : 'DE' }}</span>
       <span class="visually-hidden">{{ 'Header.SwitchLanguage' | translate }}</span>
     </button>
   </div>

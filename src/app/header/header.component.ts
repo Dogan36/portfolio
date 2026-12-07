@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, ViewChild, inject } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../translate/i18n';
 import { LanguagesService } from '../languages.service';
@@ -11,16 +11,16 @@ import { LanguagesService } from '../languages.service';
 })
 export class HeaderComponent {
   languagesService = inject(LanguagesService);
-  menuOpen = false;
+  menuOpen = signal(false);
   @ViewChild('menuButton') menuButton?: ElementRef<HTMLButtonElement>;
 
-  toggleMenu() { this.menuOpen = !this.menuOpen; }
-  closeMenu() { this.menuOpen = false; }
+  toggleMenu() { this.menuOpen.update((open) => !open); }
+  closeMenu() { this.menuOpen.set(false); }
 
   @HostListener('document:keydown.escape')
   onEscape() {
-    if (this.menuOpen) {
-      this.menuOpen = false;
+    if (this.menuOpen()) {
+      this.menuOpen.set(false);
       this.menuButton?.nativeElement.focus();
     }
   }

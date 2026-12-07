@@ -1,4 +1,4 @@
-import { Injectable, inject, DOCUMENT } from '@angular/core';
+import { Injectable, inject, signal, DOCUMENT } from '@angular/core';
 
 import { I18n } from './translate/i18n';
 
@@ -6,16 +6,16 @@ import { I18n } from './translate/i18n';
   providedIn: 'root'
 })
 export class LanguagesService {
-  currentLanguage: 'en' | 'de' = 'de';
+  currentLanguage = signal<'en' | 'de'>('de');
   private i18n = inject(I18n);
   private document = inject(DOCUMENT);
 
   changeSiteLanguage(): void {
-    this.setLanguage(this.currentLanguage === 'en' ? 'de' : 'en');
+    this.setLanguage(this.currentLanguage() === 'en' ? 'de' : 'en');
   }
 
   private setLanguage(language: 'en' | 'de'): void {
-    this.currentLanguage = language;
+    this.currentLanguage.set(language);
     this.document.documentElement.lang = language;
     void this.i18n.use(language);
   }

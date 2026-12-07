@@ -9,46 +9,46 @@
       <div class="field">
         <label for="contact-name">{{ 'Contact.Label.Name' | translate }}</label>
         <input id="contact-name" type="text" (input)="setText('name', $event)" (blur)="touch('name')" autocomplete="name"
-               [attr.aria-invalid]="touched.name && nameError ? 'true' : null"
-               [attr.aria-describedby]="touched.name && nameError ? 'contact-name-error' : null">
-        @if (touched.name && nameError) {
+               [attr.aria-invalid]="touched().name && nameError ? 'true' : null"
+               [attr.aria-describedby]="touched().name && nameError ? 'contact-name-error' : null">
+        @if (touched().name && nameError) {
         <span class="error" id="contact-name-error">{{ nameError | translate }}</span>
       }
       </div>
       <div class="field">
         <label for="contact-email">{{ 'Contact.Label.Email' | translate }}</label>
         <input id="contact-email" type="email" (input)="setText('email', $event)" (blur)="touch('email')" autocomplete="email" spellcheck="false"
-               [attr.aria-invalid]="touched.email && emailError ? 'true' : null"
-               [attr.aria-describedby]="touched.email && emailError ? 'contact-email-error' : null">
-        @if (touched.email && emailError) {
+               [attr.aria-invalid]="touched().email && emailError ? 'true' : null"
+               [attr.aria-describedby]="touched().email && emailError ? 'contact-email-error' : null">
+        @if (touched().email && emailError) {
         <span class="error" id="contact-email-error">{{ emailError | translate }}</span>
       }
       </div>
       <div class="field">
         <label for="contact-message">{{ 'Contact.Label.Message' | translate }}</label>
         <textarea id="contact-message" rows="6" (input)="setText('message', $event)" (blur)="touch('message')"
-                  [attr.aria-invalid]="touched.message && messageError ? 'true' : null"
-                  [attr.aria-describedby]="touched.message && messageError ? 'contact-message-error' : null"></textarea>
-        @if (touched.message && messageError) {
+                  [attr.aria-invalid]="touched().message && messageError ? 'true' : null"
+                  [attr.aria-describedby]="touched().message && messageError ? 'contact-message-error' : null"></textarea>
+        @if (touched().message && messageError) {
         <span class="error" id="contact-message-error">{{ messageError | translate }}</span>
       }
       </div>
       <div class="check">
         <input id="agreement" type="checkbox" (change)="setAgreement($event)" (blur)="touch('agreement')"
-               [attr.aria-invalid]="touched.agreement && agreementError ? 'true' : null"
-               [attr.aria-describedby]="touched.agreement && agreementError ? 'contact-agreement-error' : null">
+               [attr.aria-invalid]="touched().agreement && agreementError ? 'true' : null"
+               [attr.aria-describedby]="touched().agreement && agreementError ? 'contact-agreement-error' : null">
         <label for="agreement">{{ "I've read the" | translate }} <a routerLink="/data">{{ 'privacy policy' | translate }}</a> {{ 'and I agree to the processing of my data as outlined.' | translate }}</label>
-        @if (touched.agreement && agreementError) {
+        @if (touched().agreement && agreementError) {
         <span class="error" id="contact-agreement-error">{{ agreementError | translate }}</span>
       }
       </div>
       <button type="submit" class="btn">{{ 'Contact.Send' | translate }}</button>
-      @if (sendFailed) {
+      @if (sendFailed()) {
         <p class="error" role="alert">{{ 'Contact.SendFailed' | translate }}</p>
       }
     </form>
   </div>
-  @if (isVisibile) {
+  @if (isVisibile()) {
     <div class="overlay"></div>
     <div class="confirmation" role="alert">{{ 'Contact.Sent' | translate }}</div>
   }

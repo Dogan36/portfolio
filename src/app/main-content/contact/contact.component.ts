@@ -1,93 +1,98 @@
-import { Component, inject, Renderer2, ElementRef } from '@angular/core';
-import { NgxTranslateModule } from '../../translate/translate.module';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { NgIf, NgClass } from '@angular/common';
+import { Component, Renderer2 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
+import { NgxTranslateModule } from '../../translate/translate.module';
+
+// Same rule as Angular's Validators.email (the form was built on @angular/forms and HttpClient before; both are left
+// out now, they were 40 KB of the start bundle for one form). Empty is valid here, "required" is checked separately.
+const EMAIL = /^(?=.{1,254}$)(?=.{1,64}@)[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+
+type Field = 'name' | 'email' | 'message' | 'agreement';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [NgxTranslateModule, ReactiveFormsModule, NgIf, NgClass, RouterLink],
+  imports: [NgxTranslateModule, RouterLink],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss'
 })
 
 export class ContactComponent {
-  myForm: FormGroup;
-  mailTest = false;
-  http = inject(HttpClient)
+  values = { name: '', email: '', message: '', agreement: false };
+  touched: Record<Field, boolean> = { name: false, email: false, message: false, agreement: false };
   isVisibile: boolean = false
   sendFailed = false;
 
-  constructor(private fb: FormBuilder, private renderer: Renderer2,
-    private el: ElementRef,) {
-    this.myForm = this.fb.group({
-      name: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      message: ['', Validators.required],
-      agreement: [false, Validators.requiredTrue],
-    });
-  }
+  constructor(private renderer: Renderer2) {}
 
   post = {
     endPoint: 'https://dogan-celik.com/sendMail.php',
     body: (payload: any) => JSON.stringify(payload),
-
-    options: {
-      headers: {
-        'Content-Type': 'text/plain',
-      },
-      responseType: 'text' as const,
-    },
   };
 
-  onSubmit() {
-    if (this.myForm.valid) {
-      this.sendFailed = false;
-      this.http.post(this.post.endPoint, this.post.body(this.myForm.value))
-        .subscribe({
-          next: (response) => {
-            this.myForm.reset();
-          },
-          error: (error) => {
-            this.sendFailed = true;
-          },
-          complete: () => this.showConfirmation()
-        });
+  setText(field: 'name' | 'email' | 'message', event: Event) {
+    this.values[field] = (event.target as HTMLInputElement | HTMLTextAreaElement).value;
+  }
+
+  setAgreement(event: Event) {
+    this.values.agreement = (event.target as HTMLInputElement).checked;
+  }
+
+  touch(field: Field) {
+    this.touched[field] = true;
+  }
+
+  get valid() {
+    return !this.nameError && !this.emailError && !this.messageError && !this.agreementError;
+  }
+
+  async onSubmit(event: Event, form: HTMLFormElement) {
+    event.preventDefault();
+    this.touched = { name: true, email: true, message: true, agreement: true };
+    if (!this.valid) return;
+    this.sendFailed = false;
+    try {
+      const response = await fetch(this.post.endPoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: this.post.body(this.values),
+      });
+      if (!response.ok) throw new Error(`sendMail.php answered ${response.status}`);
+    } catch {
+      this.sendFailed = true;
+      return;
     }
+    form.reset();
+    this.values = { name: '', email: '', message: '', agreement: false };
+    this.touched = { name: false, email: false, message: false, agreement: false };
+    this.showConfirmation();
   }
 
   get nameError() {
-    const nameControl = this.myForm.get('name');
-    if (nameControl?.hasError('required')) {
+    if (!this.values.name) {
       return 'Contact.Error.Name';
     }
     return '';
   }
 
   get emailError() {
-    const emailControl = this.myForm.get('email');
-    if (emailControl?.hasError('required')) {
+    if (!this.values.email) {
       return 'Contact.Error.EmailRequired';
     }
-    if (emailControl?.hasError('email')) {
+    if (!EMAIL.test(this.values.email)) {
       return 'Contact.Error.EmailInvalid';
     }
     return '';
   }
 
   get messageError() {
-    const messageControl = this.myForm.get('message');
-    if (messageControl?.hasError('required')) {
+    if (!this.values.message) {
       return 'Contact.Error.Message';
     }
     return '';
   }
 
   get agreementError() {
-    const agreementControl = this.myForm.get('agreement');
-    if (agreementControl?.hasError('required')) {
+    if (this.values.agreement !== true) {
       return 'Contact.Error.Agreement';
     }
     return '';

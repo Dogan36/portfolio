@@ -1,5 +1,5 @@
-import { Component, DestroyRef, ElementRef, NgZone, afterNextRender, inject } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { Component, DestroyRef, ElementRef, NgZone, afterNextRender, inject, DOCUMENT } from '@angular/core';
+
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../translate/i18n';
 

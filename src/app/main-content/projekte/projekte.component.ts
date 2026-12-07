@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NgxTranslateModule } from '../../translate/translate.module';
+import { TranslatePipe } from '../../translate/i18n';
 
 interface Project {
   key: string;
@@ -15,7 +15,7 @@ interface Project {
 @Component({
   selector: 'app-projekte',
   standalone: true,
-  imports: [NgxTranslateModule],
+  imports: [TranslatePipe],
   templateUrl: './projekte.component.html',
   styleUrl: './projekte.component.scss'
 })

@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { NgxTranslateModule } from '../../translate/translate.module';
+import { TranslatePipe } from '../../translate/i18n';
 
 @Component({
   selector: 'app-werdegang',
   standalone: true,
-  imports: [NgxTranslateModule],
+  imports: [TranslatePipe],
   templateUrl: './werdegang.component.html',
   styleUrl: './werdegang.component.scss'
 })

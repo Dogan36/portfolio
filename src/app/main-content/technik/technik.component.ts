@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NgxTranslateModule } from '../../translate/translate.module';
+import { TranslatePipe } from '../../translate/i18n';
 
 // job: used on the job at Minnt (CV v6; Jira, Confluence, Figma, TypeScript, PostgreSQL, Git and GitHub per Doğan, 03.12.2026). Everything else comes from
 // training and the training projects. key: translation key for German words; otherwise the name is the same in both languages.
@@ -9,7 +9,7 @@ interface Tool { name: string; key?: string; job?: boolean }
 @Component({
   selector: 'app-technik',
   standalone: true,
-  imports: [NgxTranslateModule, RouterLink],
+  imports: [TranslatePipe, RouterLink],
   templateUrl: './technik.component.html',
   styleUrl: './technik.component.scss'
 })

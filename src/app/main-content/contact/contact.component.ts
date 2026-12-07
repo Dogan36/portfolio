@@ -1,6 +1,6 @@
 import { Component, Renderer2 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NgxTranslateModule } from '../../translate/translate.module';
+import { TranslatePipe } from '../../translate/i18n';
 
 // Same rule as Angular's Validators.email (the form was built on @angular/forms and HttpClient before; both are left
 // out now, they were 40 KB of the start bundle for one form). Empty is valid here, "required" is checked separately.
@@ -11,7 +11,7 @@ type Field = 'name' | 'email' | 'message' | 'agreement';
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [NgxTranslateModule, RouterLink],
+  imports: [TranslatePipe, RouterLink],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss'
 })

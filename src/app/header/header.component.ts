@@ -1,12 +1,12 @@
 import { Component, ElementRef, HostListener, ViewChild, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NgxTranslateModule } from '../translate/translate.module';
+import { TranslatePipe } from '../translate/i18n';
 import { LanguagesService } from '../languages.service';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, NgxTranslateModule],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })

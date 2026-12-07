@@ -1,7 +1,6 @@
-import { Component, DestroyRef, inject } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Component, effect, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { TranslateService } from '@ngx-translate/core';
+import { I18n } from '../translate/i18n';
 import { HeroComponent } from './hero/hero.component';
 import { ProjekteComponent } from './projekte/projekte.component';
 import { WerdegangComponent } from './werdegang/werdegang.component';
@@ -16,12 +15,12 @@ import { TechnikComponent } from './technik/technik.component';
   styleUrl: './main-content.component.scss'
 })
 export class MainContentComponent {
-  constructor(translate: TranslateService, title: Title, meta: Meta) {
-    translate.stream(['Seo.Title', 'Seo.Description'])
-      .pipe(takeUntilDestroyed(inject(DestroyRef)))
-      .subscribe(t => {
-        title.setTitle(t['Seo.Title']);
-        meta.updateTag({ name: 'description', content: t['Seo.Description'] });
-      });
+  constructor(title: Title, meta: Meta) {
+    const texts = inject(I18n).texts;
+    effect(() => {
+      const t = texts();
+      title.setTitle(t['Seo.Title']);
+      meta.updateTag({ name: 'description', content: t['Seo.Description'] });
+    });
   }
 }

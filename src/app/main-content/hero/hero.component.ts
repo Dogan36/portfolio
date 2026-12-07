@@ -1,7 +1,7 @@
 import { Component, DestroyRef, ElementRef, NgZone, afterNextRender, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { NgxTranslateModule } from '../../translate/translate.module';
+import { TranslatePipe } from '../../translate/i18n';
 
 // Two ways to open the letter portal, both starting from the state the CSS has already painted: index.html sets the
 // class before the first paint with the same queries, so nothing jumps when the script takes over.
@@ -17,7 +17,7 @@ const FLOW_CLASS = 'portal-flow';
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [RouterLink, NgxTranslateModule],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss'
 })

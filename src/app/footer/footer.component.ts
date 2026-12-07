@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NgxTranslateModule } from '../translate/translate.module';
+import { TranslatePipe } from '../translate/i18n';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink, NgxTranslateModule],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss'
 })

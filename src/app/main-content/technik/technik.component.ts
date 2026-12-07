@@ -7,11 +7,10 @@ import { TranslatePipe } from '../../translate/i18n';
 interface Tool { name: string; key?: string; job?: boolean }
 
 @Component({
-  selector: 'app-technik',
-  standalone: true,
-  imports: [TranslatePipe, RouterLink],
-  templateUrl: './technik.component.html',
-  styleUrl: './technik.component.scss'
+    selector: 'app-technik',
+    imports: [TranslatePipe, RouterLink],
+    templateUrl: './technik.component.html',
+    styleUrl: './technik.component.scss'
 })
 export class TechnikComponent {
   areas: { key: string; tools: Tool[] }[] = [

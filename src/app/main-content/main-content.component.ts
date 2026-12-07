@@ -8,11 +8,10 @@ import { ContactComponent } from './contact/contact.component';
 import { TechnikComponent } from './technik/technik.component';
 
 @Component({
-  selector: 'app-main-content',
-  imports: [HeroComponent, WerdegangComponent, TechnikComponent, ProjekteComponent, ContactComponent],
-  standalone: true,
-  templateUrl: './main-content.component.html',
-  styleUrl: './main-content.component.scss'
+    selector: 'app-main-content',
+    imports: [HeroComponent, WerdegangComponent, TechnikComponent, ProjekteComponent, ContactComponent],
+    templateUrl: './main-content.component.html',
+    styleUrl: './main-content.component.scss'
 })
 export class MainContentComponent {
   constructor(title: Title, meta: Meta) {

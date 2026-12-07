@@ -13,11 +13,10 @@ interface Project {
 }
 
 @Component({
-  selector: 'app-projekte',
-  standalone: true,
-  imports: [TranslatePipe],
-  templateUrl: './projekte.component.html',
-  styleUrl: './projekte.component.scss'
+    selector: 'app-projekte',
+    imports: [TranslatePipe],
+    templateUrl: './projekte.component.html',
+    styleUrl: './projekte.component.scss'
 })
 export class ProjekteComponent {
   host = (url: string) => new URL(url).host;

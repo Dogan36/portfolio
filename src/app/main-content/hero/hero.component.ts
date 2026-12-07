@@ -15,11 +15,10 @@ const LIVE_CLASS = 'portal-live';
 const FLOW_CLASS = 'portal-flow';
 
 @Component({
-  selector: 'app-hero',
-  standalone: true,
-  imports: [RouterLink, TranslatePipe],
-  templateUrl: './hero.component.html',
-  styleUrl: './hero.component.scss'
+    selector: 'app-hero',
+    imports: [RouterLink, TranslatePipe],
+    templateUrl: './hero.component.html',
+    styleUrl: './hero.component.scss'
 })
 export class HeroComponent {
   constructor() {

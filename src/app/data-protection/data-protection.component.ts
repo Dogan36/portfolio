@@ -4,11 +4,10 @@ import { LanguagesService } from '../languages.service';
 import { Title } from '@angular/platform-browser';
 
 @Component({
-  selector: 'app-data-protection',
-  standalone: true,
-  imports: [TranslatePipe],
-  templateUrl: './data-protection.component.html',
-  styleUrl: './data-protection.component.scss'
+    selector: 'app-data-protection',
+    imports: [TranslatePipe],
+    templateUrl: './data-protection.component.html',
+    styleUrl: './data-protection.component.scss'
 })
 
 export class DataProtectionComponent {

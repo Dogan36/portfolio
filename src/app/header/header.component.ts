@@ -4,11 +4,10 @@ import { TranslatePipe } from '../translate/i18n';
 import { LanguagesService } from '../languages.service';
 
 @Component({
-  selector: 'app-header',
-  standalone: true,
-  imports: [RouterLink, TranslatePipe],
-  templateUrl: './header.component.html',
-  styleUrl: './header.component.scss'
+    selector: 'app-header',
+    imports: [RouterLink, TranslatePipe],
+    templateUrl: './header.component.html',
+    styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
   languagesService = inject(LanguagesService);

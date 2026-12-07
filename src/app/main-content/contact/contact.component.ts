@@ -9,11 +9,10 @@ const EMAIL = /^(?=.{1,254}$)(?=.{1,64}@)[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-
 type Field = 'name' | 'email' | 'message' | 'agreement';
 
 @Component({
-  selector: 'app-contact',
-  standalone: true,
-  imports: [TranslatePipe, RouterLink],
-  templateUrl: './contact.component.html',
-  styleUrl: './contact.component.scss'
+    selector: 'app-contact',
+    imports: [TranslatePipe, RouterLink],
+    templateUrl: './contact.component.html',
+    styleUrl: './contact.component.scss'
 })
 
 export class ContactComponent {

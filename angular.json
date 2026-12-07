@@ -24,6 +24,7 @@
             "prerender": true,
             "ssr": false,
             "polyfills": [
+              "src/zone-flags.ts",
               "zone.js"
             ],
             "tsConfig": "tsconfig.app.json",

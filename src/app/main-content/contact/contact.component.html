@@ -42,7 +42,7 @@
         <input id="agreement" type="checkbox" (change)="setAgreement($event)" (blur)="touch('agreement')"
                [attr.aria-invalid]="touched().agreement && agreementError ? 'true' : null"
                [attr.aria-describedby]="touched().agreement && agreementError ? 'contact-agreement-error' : null">
-        <label for="agreement">{{ "I've read the" | translate }} <a routerLink="/data">{{ 'privacy policy' | translate }}</a> {{ 'and I agree to the processing of my data as outlined.' | translate }}</label>
+        <label for="agreement">{{ "I've read the" | translate }} <a routerLink="/data">{{ 'privacy policy' | translate }}</a>{{ 'Contact.AgreementEnd' | translate }}</label>
         @if (touched().agreement && agreementError) {
         <span class="error" id="contact-agreement-error">{{ agreementError | translate }}</span>
       }

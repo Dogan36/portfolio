@@ -34,6 +34,39 @@
       document.documentElement.classList.add('portal-flow');
     }
   </script>
+  <!-- Cookieless visitor statistics (Umami at stats.celori-studio.de, same setup as celori-studio.de). Counts page views on
+       dogan-celik.com only (data-domains), nothing with "Do Not Track", no cookies, no web-vitals. portfolioUtmOnly: the
+       address (and the referrer within this site) goes to the statistics without query and #anchor; only the campaign tags
+       utm_* are kept.
+       The counter is added once the page has loaded, like the app bundle (scripts/defer-bundle.mjs): as a plain
+       deferred script in the head it cost about 0.7 s of first paint in Lighthouse mobile (connection to a second server).
+       The element gets the same src and data-* attributes as the tag on celori-studio.de, plus data-exclude-hash: without it
+       Umami counts every jump to a section (/#kontakt) as another page view. -->
+  <script>
+    window.portfolioUtmOnly = function (type, payload) {
+      function utmOnly(url) {
+        try {
+          var u = new URL(url, location.origin), keep = new URLSearchParams();
+          u.searchParams.forEach(function (v, k) { if (/^utm_(source|medium|campaign|term|content)$/.test(k)) keep.set(k, v); });
+          var q = keep.toString(); return u.pathname + (q ? '?' + q : '');
+        } catch (e) { return String(url).split('?')[0].split('#')[0]; }
+      }
+      payload.url = utmOnly(payload.url);
+      // After a page change within the site Umami names the previous address of this site as referrer ("/..."): same rule.
+      if (typeof payload.referrer === 'string' && payload.referrer.charAt(0) === '/') payload.referrer = utmOnly(payload.referrer);
+      return payload;
+    };
+    addEventListener('load', function () {
+      var s = document.createElement('script'), a = {
+        'data-website-id': '9bdb38e4-0020-44a7-8b55-c1764c7449e9', 'data-domains': 'dogan-celik.com',
+        'data-do-not-track': 'true', 'data-exclude-hash': 'true', 'data-before-send': 'portfolioUtmOnly'
+      };
+      s.src = 'https://stats.celori-studio.de/script.js';
+      s.defer = true;
+      for (var k in a) s.setAttribute(k, a[k]);
+      document.head.appendChild(s);
+    });
+  </script>
 </head>
 <body>
   <app-root></app-root>

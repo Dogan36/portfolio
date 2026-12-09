@@ -29,6 +29,8 @@
             "assets": [
               "src/favicon.png",
               "src/.htaccess",
+              "src/sendMail.php",
+              "src/robots.txt",
               "src/assets"
             ],
             "styles": [

@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build && node scripts/defer-bundle.mjs",
+    "build": "ng build && node scripts/defer-bundle.mjs && node scripts/csp-hashes.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

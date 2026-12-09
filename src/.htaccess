@@ -1,11 +1,14 @@
-# Set CORS headers
-Header add Access-Control-Allow-Origin "*"
-Header add Access-Control-Allow-Methods "GET, POST, OPTIONS, DELETE, PUT"
+DirectoryIndex index.html
 
-# Serve index.html for client-side routes (/imprint, /data) so direct links work
+# One address: https://dogan-celik.com (www and http are redirected there).
+# Then: serve index.html for client-side routes (/imprint, /data) so direct links work.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  RewriteCond %{HTTP_HOST} ^www\.dogan-celik\.com$ [NC]
+  RewriteRule ^ https://dogan-celik.com%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]
@@ -33,6 +36,17 @@ Header add Access-Control-Allow-Methods "GET, POST, OPTIONS, DELETE, PUT"
   ExpiresByType application/json "access plus 1 hour"
 </IfModule>
 <IfModule mod_headers.c>
+  # Protective headers: no MIME guessing, no embedding in foreign pages, https only, no device access.
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # Content-Security-Policy: scripts only from this site and from the statistics server (Umami); inline scripts only by
+  # their sha256 hash, filled in by scripts/csp-hashes.mjs at build time (the placeholder must stay as it is). Styles may be
+  # inline: Angular writes the component styles and the critical CSS into the page. Data is sent to this site (contact
+  # form) and to the statistics server (page views), nowhere else.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' __CSP_SCRIPT_HASHES__ https://stats.celori-studio.de; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://stats.celori-studio.de; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
   <FilesMatch "-[A-Z0-9]{8}\.(js|css|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>

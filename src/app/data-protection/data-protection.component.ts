@@ -1,19 +1,25 @@
 import { Component, inject } from '@angular/core';
-import { TranslatePipe } from '../translate/i18n';
 import { LanguagesService } from '../languages.service';
-import { Title } from '@angular/platform-browser';
+import { pageSeo } from '../page-seo';
 
 @Component({
     selector: 'app-data-protection',
-    imports: [TranslatePipe],
     templateUrl: './data-protection.component.html',
     styleUrl: './data-protection.component.scss'
 })
-
 export class DataProtectionComponent {
-languagesService=inject(LanguagesService)
-constructor(private  titleService: Title){
- this.titleService.setTitle("Dogan Celik | Privacy Policy")
-}
+  languagesService = inject(LanguagesService);
 
+  constructor() {
+    pageSeo({
+      de: {
+        title: 'Datenschutz | Doğan Çelik',
+        description: 'Datenschutzerklärung zu dogan-celik.com: welche Daten beim Besuch der Seite und über das Kontaktformular verarbeitet werden.',
+      },
+      en: {
+        title: 'Privacy Policy | Doğan Çelik',
+        description: 'Privacy policy of dogan-celik.com: which data is processed when you visit the site and use the contact form.',
+      },
+    });
+  }
 }

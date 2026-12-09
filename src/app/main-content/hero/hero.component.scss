@@ -74,7 +74,7 @@ h1 { display: grid; gap: 14px; }
   // Start of the scroll timeline in hero.component.ts (centred, 1.85x) already in CSS, so nothing moves when it takes over:
   // the portrait centre sits at 94% of the stage minus half its width, the stage centre at 50%.
   .portrait { will-change: transform; transform: translateX(calc(50% - 44cqw)) scale(1.85); }
-  .panel > * { visibility: hidden; }
+  .panel > * { opacity: 0; pointer-events: none; } // transparent, not hidden: still read aloud and reached with Tab
 }
 
 // Flow: the same portal on phones and tablets, without pinning. The figure fills the first screen; on scroll the letters
@@ -97,7 +97,7 @@ h1 { display: grid; gap: 14px; }
     left: 50%; right: auto; top: calc(50% - 81.2cqw); bottom: auto;
     width: auto; height: 200cqw; translate: -50% 0; animation: none; will-change: transform;
   }
-  .panel > * { visibility: hidden; }
+  .panel > * { opacity: 0; pointer-events: none; }
 }
 
 // Landscape phones: there the letters meet the smaller side, so the band follows the height. Same framing, in svh.

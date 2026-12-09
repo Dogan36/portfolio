@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../translate/i18n';
-import {Title} from "@angular/platform-browser";
+import { pageSeo } from '../page-seo';
+
 @Component({
     selector: 'app-imprint',
     imports: [TranslatePipe, RouterLink],
@@ -9,9 +10,10 @@ import {Title} from "@angular/platform-browser";
     styleUrl: './imprint.component.scss'
 })
 export class ImprintComponent {
-
-  constructor(public router:Router, public titleService: Title){
-    this.titleService.setTitle("Dogan Celik | Imprint");
+  constructor() {
+    pageSeo({
+      de: { title: 'Impressum | Doğan Çelik', description: 'Impressum von Doğan Çelik, München: Anschrift und Kontakt.' },
+      en: { title: 'Imprint | Doğan Çelik', description: 'Imprint of Doğan Çelik, Munich: address and contact.' },
+    });
   }
-  
 }

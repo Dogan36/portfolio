@@ -23,9 +23,10 @@ button {
 .menu { display: none; }
 
 @media (max-width: 600px) {
-  .bar { gap: 12px; padding-block: 16px; }
-  .tools { margin-left: auto; }
-  .menu { display: inline-block; border: 1px solid var(--line); border-radius: var(--radius-s); }
+  // The menu button comes before the menu in the DOM (tab order) and stands next to the language switch: 8px apart as
+  // inside .tools; the auto margin takes up the room after the name.
+  .bar { gap: 8px; padding-block: 16px; }
+  .menu { display: inline-block; margin-left: auto; border: 1px solid var(--line); border-radius: var(--radius-s); }
   nav {
     display: none;
     position: absolute; top: 100%; left: 0; right: 0;

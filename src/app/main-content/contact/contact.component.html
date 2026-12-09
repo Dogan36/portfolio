@@ -8,7 +8,7 @@
     <form #form (submit)="onSubmit($event, form)" novalidate>
       <div class="field">
         <label for="contact-name">{{ 'Contact.Label.Name' | translate }}</label>
-        <input id="contact-name" type="text" (input)="setText('name', $event)" (blur)="touch('name')" autocomplete="name"
+        <input id="contact-name" type="text" maxlength="100" (input)="setText('name', $event)" (blur)="touch('name')" autocomplete="name"
                [attr.aria-invalid]="touched().name && nameError ? 'true' : null"
                [attr.aria-describedby]="touched().name && nameError ? 'contact-name-error' : null">
         @if (touched().name && nameError) {
@@ -17,7 +17,7 @@
       </div>
       <div class="field">
         <label for="contact-email">{{ 'Contact.Label.Email' | translate }}</label>
-        <input id="contact-email" type="email" (input)="setText('email', $event)" (blur)="touch('email')" autocomplete="email" spellcheck="false"
+        <input id="contact-email" type="email" maxlength="254" (input)="setText('email', $event)" (blur)="touch('email')" autocomplete="email" spellcheck="false"
                [attr.aria-invalid]="touched().email && emailError ? 'true' : null"
                [attr.aria-describedby]="touched().email && emailError ? 'contact-email-error' : null">
         @if (touched().email && emailError) {
@@ -26,12 +26,17 @@
       </div>
       <div class="field">
         <label for="contact-message">{{ 'Contact.Label.Message' | translate }}</label>
-        <textarea id="contact-message" rows="6" (input)="setText('message', $event)" (blur)="touch('message')"
+        <textarea id="contact-message" rows="6" maxlength="5000" (input)="setText('message', $event)" (blur)="touch('message')"
                   [attr.aria-invalid]="touched().message && messageError ? 'true' : null"
                   [attr.aria-describedby]="touched().message && messageError ? 'contact-message-error' : null"></textarea>
         @if (touched().message && messageError) {
         <span class="error" id="contact-message-error">{{ messageError | translate }}</span>
       }
+      </div>
+      <!-- Honeypot: off screen and out of the tab order; only bots fill it in. -->
+      <div class="hp" aria-hidden="true">
+        <label for="contact-hp">Dieses Feld bitte leer lassen</label>
+        <input id="contact-hp" type="text" name="hp-leer" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" (input)="setText('website', $event)">
       </div>
       <div class="check">
         <input id="agreement" type="checkbox" (change)="setAgreement($event)" (blur)="touch('agreement')"
@@ -42,7 +47,7 @@
         <span class="error" id="contact-agreement-error">{{ agreementError | translate }}</span>
       }
       </div>
-      <button type="submit" class="btn">{{ 'Contact.Send' | translate }}</button>
+      <button type="submit" class="btn" [attr.aria-disabled]="sending() ? 'true' : null">{{ 'Contact.Send' | translate }}</button>
       @if (sendFailed()) {
         <p class="error" role="alert">{{ 'Contact.SendFailed' | translate }}</p>
       }

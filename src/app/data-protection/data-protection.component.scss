@@ -11,6 +11,8 @@
   h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; margin-top: 16px; }
   h1 { font-size: var(--step-3); }
   h2 { font-size: var(--step-2); }
+  // The subsections are h3 (heading order) but keep the plain look they had as h4: body font, body size.
+  h3 { font-family: inherit; font-size: 1em; font-stretch: normal; letter-spacing: normal; text-wrap: wrap; }
   ul { padding-left: 1.25em; }
   a { color: var(--ink); text-underline-offset: 3px; }
 }
